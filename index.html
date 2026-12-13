@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ISOM 2700 Final Exam Cheat Sheet (Batches 1–2: Sessions 14–19)</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 3mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Arial Narrow", Arial, sans-serif;
+    font-size: 4.5pt;
+    line-height: 1.03;
+    letter-spacing: -0.2pt;
+    color: #111;
+    background: #fff;
+  }
+  .page {
+    width: 291mm;
+    height: 204mm;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1mm;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+  .col {
+    border-right: 0.35pt dashed #bbb;
+    padding-right: 0.7mm;
+    overflow: hidden;
+  }
+  .col:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+  h1 {
+    font-size: 5.4pt;
+    background: #003366;
+    color: #fff;
+    padding: 0.4mm 0.7mm;
+    margin-bottom: 0.7mm;
+    letter-spacing: 0;
+  }
+  h2 {
+    font-size: 4.8pt;
+    background: #e6eef7;
+    color: #003366;
+    border-left: 1.6pt solid #003366;
+    padding: 0.25mm 0.6mm;
+    margin: 0.8mm 0 0.4mm 0;
+  }
+  .sec {
+    border: 0.35pt solid #ccd6e0;
+    padding: 0.5mm 0.7mm;
+    margin-bottom: 0.6mm;
+  }
+  .formula {
+    background: #fef08a;
+    border: 0.6pt solid #eab308;
+    border-left: 2pt solid #b45309;
+    color: #000;
+    font-weight: 800;
+    font-size: 4.8pt;
+    padding: 0.35mm 0.6mm;
+    margin: 0.4mm 0;
+    text-align: center;
+  }
+  .ex {
+    border: 0.35pt solid #d4c494;
+    border-left: 1.4pt solid #7a5c00;
+    padding: 0.5mm 0.7mm;
+    margin-bottom: 0.6mm;
+  }
+  p {
+    margin-bottom: 0.4mm;
+  }
+  .red {
+    color: #c00000;
+    font-weight: bold;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.35mm 0;
+    font-size: 4.0pt;
+  }
+  th, td {
+    border: 0.3pt solid #888;
+    padding: 0.12mm 0.3mm;
+    text-align: center;
+  }
+  th {
+    background: #e6eef7;
+    color: #003366;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SIDE 1 ==================== -->
+<div class="page">
+
+  <!-- COL 1: SESSIONS 14–16 THEORY & FORMULAS (INTACT) -->
+  <div class="col">
+    <h1>S14–16: INVENTORY MANAGEMENT</h1>
+
+    <h2>Part 1: Foundations &amp; Newsvendor (Discrete) [S14]</h2>
+    <div class="sec">
+      <p><b>Inventory:</b> Stock awaiting consumption (raw mat, WIP, finished goods, retail/service). U.S. retailers: largest asset for <b>57%</b> of firms; avg <b>35.1%</b> of total assets. | <b>3 Motives:</b> (1) <b>Transactional</b> (econ of scale, shipping, bulk discounts) | (2) <b>Precautionary</b> (buffer demand/supply uncertainty, LT delays, random yield) | (3) <b>Speculative</b> (hedging price fluctuations, seasonal spikes). | <b>Core Challenge:</b> Balance High Holding Costs (lease, insurance, capital tied up, obsolescence) vs. High Shortage/Stockout Costs (lost sales, goodwill, expedited shipping), worsened by uncertain demand &amp; long LT.</p>
+      <p><b>Newsvendor (Short-Lifecycle):</b> (1) Uncertain demand w/ probabilistic forecast | (2) Perishable, no carryover (newspapers, pumpkins, seasonal fashion, airline seats) | (3) Single order before demand realized, no replenishment. | <b>Underage Cost (C<sub>u</sub>):</b> Marginal benefit of selling 1 more unit = <b>r − c</b> (price − cost). | <b>Overage Cost (C<sub>o</sub>):</b> Marginal cost of 1 unsold unit = <b>c − s</b> (cost − salvage). | <b>Marginal Profit:</b> Profit(n→n+1) = C<sub>u</sub>·Pr(D&gt;n) − C<sub>o</sub>·Pr(D≤n) = C<sub>u</sub> − (C<sub>u</sub>+C<sub>o</sub>)·Pr(D≤n) = 0 at peak.</p>
+      <div class="formula">Critical Fractile (CF) = Pr(D ≤ n*) = C<sub>u</sub> / (C<sub>u</sub> + C<sub>o</sub>) = Service Level (SL)</div>
+      <p><b>Discrete CDF Rule:</b> Pick <span class="red">smallest n* where F(n*) = Pr(D ≤ n*) ≥ CF</span>. | <b>Sensitivity:</b> C<sub>u</sub>↑ (higher margin/goodwill) ⇒ CF↑ ⇒ Order More | C<sub>o</sub>↑ (higher cost/lower salvage) ⇒ CF↓ ⇒ Order Less. | <b>Managerial:</b> <span class="red">TRAP:</span> If C<sub>o</sub>&gt;C<sub>u</sub> ⇒ CF&lt;0.5 ⇒ firm <i>deliberately</i> under-orders &amp; accepts &gt;50% stockout risk (e.g., Uniqlo avoids markdowns); if C<sub>u</sub>&gt;C<sub>o</sub> ⇒ CF&gt;0.5 ⇒ aggressively over-order (e.g., Pumpkins).</p>
+    </div>
+
+    <h2>Part 2: Newsvendor w/ Normal Demand [S14–15]</h2>
+    <div class="sec">
+      <p>Continuous demand D~N(μ, σ): standardize via <b>z = (n − μ)/σ</b>. Excel: <code>=NORMINV(CF, μ, σ)</code>.</p>
+      <div class="formula">z* = normsinv(C<sub>u</sub> / (C<sub>u</sub> + C<sub>o</sub>)) &nbsp;|&nbsp; n* = μ + z*·σ</div>
+      <p><b>Z-Table Reading:</b> F(z)=Pr(N(0,1)≤z) for z≥0 (0.5000–0.9999). Forward: row+col → prob (e.g., z=0.28 → 0.6103). Reverse: find prob inside → row+col (e.g., 0.7019 → z=0.53; 0.9870 → 0.9871 → z=2.23). <span class="red">Rule:</span> If exact CF not in table, pick closest (slightly larger). | <span class="red">TRAP (z*&lt;0 when CF&lt;0.50):</span> Symmetry Trick: compute <b>1 − CF</b> → look up in positive table → get z' → flip sign <b>z* = −z'</b> (n*&lt;μ). | <span class="red">TRAP (Target SL Given):</span> Use z*=normsinv(SL) directly—IGNORE C<sub>u</sub> &amp; C<sub>o</sub>!</p>
+      <p><b>Managerial (How σ Shifts n*):</b> High-Margin (C<sub>u</sub>&gt;C<sub>o</sub>, z*&gt;0): n*&gt;μ, σ↑ ⇒ Order <b>MORE</b> (capture upside) | <span class="red">Low-Margin (C<sub>u</sub>&lt;C<sub>o</sub>, z*&lt;0):</span> n*&lt;μ, σ↑ ⇒ Order <b>LESS</b> (avoid costly unsold risk) | Balanced (C<sub>u</sub>=C<sub>o</sub>, z*=0): always order μ regardless of σ.</p>
+    </div>
+
+    <h2>Part 3: Economic Order Quantity (EOQ) [S15]</h2>
+    <div class="sec">
+      <p><b>Long-Lifecycle:</b> Stable, <b>deterministic</b> demand D (groceries, auto parts, chemicals, basic apparel). Repetitive orders → <b>Saw-Tooth Pattern:</b> Cycle Time = <b>Q/D</b> | Avg Inv = <b>Q/2</b> | Avg time unit in inv (Little's Law I/R) = <b>(Q/2)/D</b> | # Orders = <b>N = D/Q</b>. | <b>Total Cost:</b> TC(Q) = D·C + H(Q/2) + S(D/Q). Large Q → low ordering, high holding; small Q → low holding, high ordering. | <b>2 Derivations:</b> (1) Calculus: dTC/dQ = H/2 − DS/Q² = 0 | (2) Geometric: At Q*, <b>Holding Cost = Ordering Cost</b> (HQ*/2 = DS/Q*).</p>
+      <div class="formula">Q* = √(2DS / H) &nbsp;|&nbsp; N = D / Q* &nbsp;|&nbsp; ROP = D × L</div>
+      <p><span class="red">TRAP 1 (Purchasing Cost C):</span> DC drops out of derivative → C does <b>NOT</b> affect Q* unless H is defined as % of C (H = i×C). | <span class="red">TRAP 2 (Units):</span> D &amp; H MUST match time unit; convert D to match L in ROP! | <b>Lead Time (L):</b> Q* = <i>how much</i>; ROP = D×L = <i>when</i> (new Q* arrives right at 0 → zero over/understocking). | <b>Managerial (Square-Root Law):</b> TC curve is flat near Q* (small rounding barely affects cost). Growth econ of scale: D×2 ⇒ Q*, N, TC ×√2 (+41.4%); D×4 ⇒ Q*×2, order 2× as often. Lean/JIT: To cut Q* by ½, must cut S by <b>4×</b> (EDI, rapid die changeover).</p>
+    </div>
+
+    <h2>Part 4: EOQ w/ Uncertain Demand &amp; Safety Stock [S16]</h2>
+    <div class="sec">
+      <p>Random demand → jagged trajectory: low LT demand ⇒ Overstocking; high LT demand ⇒ Understocking/Stockout. | <b>Hybrid Model:</b> EOQ (Q*=√(2DS/H)) for <i>how much</i> + Newsvendor for <i>when</i> (ROP*): C<sub>o</sub> = holding 1 extra unit during LT, C<sub>u</sub> = backorder/goodwill cost. Pr(LT Demand ≤ ROP*) = C<sub>u</sub>/(C<sub>u</sub>+C<sub>o</sub>) = SL. | Independent demand/period ~ N(D, σ²) over LT L: Mean μ<sub>L</sub>=DL, Var σ<sub>L</sub>² = Lσ² ⇒ Std Dev <b>σ<sub>L</sub> = σ√L</b>.</p>
+      <div class="formula">ROP* = DL + z*·σ·√L &nbsp;(Det. ROP = DL | SS = z*·σ·√L)</div>
+      <p><span class="red">TRAP (σ√L vs σL):</span> NEVER multiply σ by L! Independent variances add, not std devs. D, σ, L MUST share same time unit. | <b>Managerial:</b> SL vs. SS is convex/exponential as SL→1 (100% SL impossible, z*→∞); last 1–2% SL costs massive SS—weigh C<sub>u</sub> vs C<sub>o</sub>. Cutting LT (L↓) gives <b>double benefit</b>: lowers pipeline stock (DL) AND safety stock (σ√L).</p>
+    </div>
+
+    <h2>Part 5: Inventory Pooling &amp; Square-Root Rule [S16]</h2>
+    <div class="sec">
+      <p>2 indep. locations N(μ<sub>1</sub>, σ<sub>1</sub>²) &amp; N(μ<sub>2</sub>, σ<sub>2</sub>²), same C<sub>u</sub>, C<sub>o</sub> (same z*): <b>No Pooling:</b> n<sub>1</sub>*+n<sub>2</sub>* = (μ<sub>1</sub>+μ<sub>2</sub>) + z*(σ<sub>1</sub>+σ<sub>2</sub>) | <b>Pooling:</b> D<sub>1+2</sub>~N(μ<sub>1</sub>+μ<sub>2</sub>, σ<sub>1</sub>²+σ<sub>2</sub>²) ⇒ n<sub>1+2</sub>* = (μ<sub>1</sub>+μ<sub>2</sub>) + z*√(σ<sub>1</sub>²+σ<sub>2</sub>²). | <b>Pythagorean Diff:</b> (n<sub>1</sub>*+n<sub>2</sub>*) − n<sub>1+2</sub>* = z*·[(σ<sub>1</sub>+σ<sub>2</sub>) − √(σ<sub>1</sub>²+σ<sub>2</sub>²)] = z*·Δ (Δ≥0; hypotenuse &lt; sum of legs).</p>
+      <div class="formula">Q*<sub>pool</sub> = Mμ + z*√M·σ &nbsp;|&nbsp; SS Reduction = 1 − 1/√M</div>
+      <p>Mean (Mμ) unchanged; only SS shrinks. | <span class="red">TRAP (Sign of z*):</span> Pooling reduces stock <b>ONLY when z*&gt;0 (C<sub>u</sub>&gt;C<sub>o</sub>)</b>! If z*&lt;0 (C<sub>u</sub>&lt;C<sub>o</sub>), z*·Δ&lt;0 ⇒ pooling <i>increases</i> total order qty (less defensive under-ordering). | <b>Benchmarks:</b> M=2→29.3% | M=10→68.4% | M=100→90.0% | M=1000→96.8%. | <b>Managerial:</b> Diminishing marginal returns to centralization (10→1 saves 68.4%; 100→1000 adds only 6.8% vs. higher outbound shipping/slower delivery). <b>Insurance:</b> Pools thousands of indep. risks → highly predictable aggregate payout, tiny reserve per person.</p>
+    </div>
+  </div>
+
+  <!-- COL 2: SESSIONS 17–19 THEORY & FORMULAS -->
+  <div class="col">
+    <h1>S17–19: DEMAND &amp; REVENUE MANAGEMENT</h1>
+
+    <h2>Part 1: Time-Series Forecasting [S17]</h2>
+    <div class="sec">
+      <p><b>3 Demand Mgmt Levels:</b> (1) Passive: Forecasting [S17] | (2) Active: Prioritizing (Capacity-based RM) [S18] | (3) Active: Influencing (Price-based RM) [S19]. | <b>Laws:</b> Always imperfect | Longer horizon ⇒ worse accuracy | Aggregate forecasts &gt; individual | <b>Tradeoff:</b> Simple (OLS, Trees) = interpretable, less accurate vs. ML (RF, Neural Nets) = accurate, "black box".</p>
+      <div class="formula">SMA: F<sub>t</sub> = (A<sub>t−1</sub> + A<sub>t−2</sub> + … + A<sub>t−n</sub>) / n</div>
+      <div class="formula">WMA: F<sub>t</sub> = w<sub>t−1</sub>A<sub>t−1</sub> + w<sub>t−2</sub>A<sub>t−2</sub> + … + w<sub>t−n</sub>A<sub>t−n</sub> &nbsp;(Σw<sub>i</sub> = 1)</div>
+      <p><b>SMA vs WMA:</b> SMA = equal weight (1/n); WMA = higher weight on recent data (catches trends faster). <b>Drawback of Both:</b> Must store large historical data per SKU. | <b>Effect of n:</b> Small n ⇒ responsive to trends, whipsawed by noise | Large n ⇒ smooth/stable, lags real trends.</p>
+      <div class="formula">Exp. Smoothing: F<sub>t</sub> = F<sub>t−1</sub> + α(A<sub>t−1</sub> − F<sub>t−1</sub>) = αA<sub>t−1</sub> + (1−α)F<sub>t−1</sub></div>
+      <p>Needs only 3 numbers (F<sub>t−1</sub>, A<sub>t−1</sub>, α∈(0,1)). Recursive weight on A<sub>t−k</sub> = <b>α(1−α)<sup>k−1</sup></b>. | <b>Effect of α:</b> Large α (e.g. 0.9) ⇒ reactive, forgets old history fast (shifting demand) | Small α (e.g. 0.1) ⇒ <span class="red">less responsive / smoother</span> (stable demand w/ noise).</p>
+    </div>
+
+    <h2>Part 2: Causal (OLS) &amp; Accuracy [S17]</h2>
+    <div class="sec">
+      <p><b>Simple Linear Regression:</b> Predict y from correlated x: <b>Y<sub>i</sub> = a + bx<sub>i</sub></b>. OLS minimizes Sum of Squared Errors Σ(y<sub>i</sub> − (a+bx<sub>i</sub>))².</p>
+      <div class="formula">b* = [Σx<sub>i</sub>y<sub>i</sub> − n·x̄·ȳ] / [Σx<sub>i</sub>² − n·x̄²] &nbsp;|&nbsp; a* = ȳ − b*·x̄</div>
+      <p><b>Forecast Error:</b> Error<sub>i</sub> = Actual<sub>i</sub> − Forecast<sub>i</sub>. (<span class="red">&gt;0 = Under-forecasting</span>; &lt;0 = Over-forecasting).</p>
+      <div class="formula">MAD = Σ|A<sub>i</sub> − F<sub>i</sub>| / n &nbsp;|&nbsp; TS = Σ(A<sub>i</sub> − F<sub>i</sub>) / MAD</div>
+      <p><b>MAD</b> = avg error magnitude (ignores sign). <b>Tracking Signal (TS)</b> = systematic bias (control limits ±3). <span class="red">TRAP:</span> Equal MAD ≠ equal accuracy! If TS stays near 0 → unbiased (random errors cancel); <span class="red">TS &gt; +3 ⇒ systematically under-forecasting (actual &gt; forecast) → chronic stockouts!</span> TS &lt; −3 ⇒ over-forecasting.</p>
+    </div>
+
+    <h2>Part 3: Capacity RM — Protection Level [S18]</h2>
+    <div class="sec">
+      <p><b>Capacity-Based RM:</b> Fixed prices; allocate limited perishable capacity (seats, rooms, ads). Leisure (price-sensitive, early, f<sub>2</sub>) vs. Business (price-insensitive, late, f<sub>1</sub> &gt; f<sub>2</sub>). | <b>Protection Level (Q*):</b> Seats reserved for f<sub>1</sub>. | <span class="red">TRAP (Booking Limit):</span> Max discount seats = <b>Cap − Q*</b> (read carefully which one is asked!).</p>
+      <p><b>Newsvendor Parallel (Littlewood's Rule):</b> C<sub>u</sub> = f<sub>1</sub> − f<sub>2</sub> (lost upgrade) | C<sub>o</sub> = f<sub>2</sub> (empty seat vs. discount sale).</p>
+      <div class="formula">Pr(D<sub>B</sub> ≤ Q*) = C<sub>u</sub> / (C<sub>u</sub> + C<sub>o</sub>) = (f<sub>1</sub> − f<sub>2</sub>) / f<sub>1</sub></div>
+      <p><b>Managerial:</b> Wider price gap (f<sub>1</sub>−f<sub>2</sub>)↑ ⇒ CF↑ ⇒ protect MORE for high-fare, shrink discount booking limit. If f<sub>2</sub> is high relative to f<sub>1</sub> (C<sub>o</sub>&gt;C<sub>u</sub>) ⇒ CF&lt;0.5 ⇒ z*&lt;0 (use <span class="red">1−CF symmetry trick</span>) ⇒ Q*&lt;μ<sub>B</sub>.</p>
+    </div>
+
+    <h2>Part 4: Capacity RM — Overbooking [S18–19]</h2>
+    <div class="sec">
+      <p>Accept <b>Cap + X</b> reservations for fixed Cap to offset no-shows. Tradeoff: X too small ⇒ empty seats (lost Ticket Price) vs. X too large ⇒ bumping/denied boarding (compensation, rebooking, hotel, ill-will).</p>
+      <p><b>Newsvendor Parallel:</b> Uncertain var = #no-shows. C<sub>u</sub> = Ticket Price | <span class="red">TRAP: C<sub>o</sub> = Total Penalty − Ticket Price</span> (you keep ticket price, pay penalty; net loss = Penalty − Price). <span class="red">Ratio Trap:</span> If problem states direct ratio (e.g., C<sub>o</sub> = 5C<sub>u</sub>), do NOT subtract C<sub>u</sub>!</p>
+      <div class="formula">Pr(#no-shows ≤ X*) = C<sub>u</sub> / (C<sub>u</sub> + C<sub>o</sub>) = Ticket Price / Total Penalty</div>
+      <p><b>Total Tickets/Offers = Cap + X*</b>. | <b>Managerial:</b> Seeking volunteers lowers effective Penalty (C<sub>o</sub>↓) ⇒ CF↑ ⇒ higher profitable overbooking without PR disaster.</p>
+    </div>
+
+    <h2>Part 5: Price-Based RM &amp; Shortcuts [S19]</h2>
+    <div class="sec">
+      <p><b>WTP:</b> Max price customer pays; buys iff WTP ≥ p. | <b>Linear Demand:</b> D(p) = a − b·p ⇒ R(p) = ap − bp² (parabola). Pros: simple, interpolates between price breaks. Cons: model misspecification (real demand is S-shaped/kinked).</p>
+      <div class="formula">Single-Product Linear Demand: p* = a / (2b)</div>
+      <p><b>Multiproduct Substitutes:</b> D<sub>1</sub> = a<sub>1</sub> − bp<sub>1</sub> + cp<sub>2</sub>, D<sub>2</sub> = a<sub>2</sub> + cp<sub>1</sub> − bp<sub>2</sub>. Independent mgrs ignore cross-effects (price too low); Joint mgr internalizes switching (prices higher, total rev ↑).</p>
+      <div class="formula">2-Step Shortcut (Indep): p<sub>1</sub> = (a<sub>1</sub> + c·p<sub>2</sub>)/(2b) | p<sub>2</sub> = (a<sub>2</sub> + c·p<sub>1</sub>)/(2b)</div>
+      <div class="formula">2-Step Shortcut (Joint — 2× Cross-Term!): p<sub>1</sub> = (a<sub>1</sub> + 2c·p<sub>2</sub>)/(2b) | p<sub>2</sub> = (a<sub>2</sub> + 2c·p<sub>1</sub>)/(2b)</div>
+      <p><b>Other Tactics:</b> <b>Markdown</b> = permanent price cut (deadline, obsolescence, seasonal, deterioration) vs. temp promotion | <b>Bundling</b> = package &lt; sum of parts (extracts varied WTP) | <b>Decoy Effect</b> = asymmetrically dominated option pushes high-margin choice | <b>Magic #9 (Charm)</b> = +24% avg sales boost.</p>
+    </div>
+  </div>
+
+  <!-- COLS 3–5: PLACEHOLDERS FOR FUTURE BATCHES -->
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+
+</div>
+
+<!-- ==================== SIDE 2 ==================== -->
+<div class="page">
+
+  <!-- COL 1: SESSIONS 14–16 WORKED NUMERICALS (INTACT) -->
+  <div class="col">
+    <h1>S14–16: WORKED NUMERICALS (EX 1–8)</h1>
+
+    <div class="ex">
+      <p><b>Ex 1 [S14] Pumpkin Problem (Marginal Analysis):</b> c=$2, r=$5, s=$1. Pr(D≤200)=0.50, Pr(D≤250)=0.75, Pr(D≤300)=0.90. | <b>Step 1:</b> C<sub>u</sub>=5−2=$3 (sold) | C<sub>o</sub>=2−1=$1 (unsold). | <b>Step 2 (Marginal):</b> 201st: 0.50(−1)+0.50(+3)=+$1.00&gt;0 (Buy) | 251st: 0.75(−1)+0.25(+3)=$0 (Indiff/Peak) | 301st: 0.90(−1)+0.10(+3)=−$0.60&lt;0 (No). | <b>Shortcut:</b> CF = 3/(3+1) = <b>0.75</b> ⇒ Pr(D≤250)=0.75 ⇒ <b>n*=250 pumpkins</b>.</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 2 [S14] Uniqlo Seasonal Goods (Discrete CDF):</b> c=$80, r=$125, s=$20. | <b>Step 1:</b> C<sub>u</sub>=125−80=$45 | C<sub>o</sub>=80−20=$60 | CF = 45/(45+60) = 45/105 ≈ <b>0.429</b>.</p>
+      <table>
+        <tr><th>D (n)</th><th>8k</th><th>10k</th><th>12k</th><th>14k</th><th>16k</th><th>18k</th></tr>
+        <tr><td>Pr(D=n)</td><td>.11</td><td>.11</td><td>.28</td><td>.22</td><td>.18</td><td>.10</td></tr>
+        <tr><td>F(n)</td><td>.11</td><td>.22</td><td><b>.50</b></td><td>.72</td><td>.90</td><td>1.00</td></tr>
+      </table>
+      <p><b>Step 2:</b> First step F(n)≥0.429 is at <b>n*=12,000</b> (jumps 0.22→0.50; max E[Profit]=<b>$470.7k</b>). Accepts <b>50% stockout risk</b> since C<sub>o</sub>($60)&gt;C<sub>u</sub>($45).</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 3 [S14/15] Mr. Choi SCMP (Normal, z*&lt;0):</b> c=$4, r=$7, s=$0; D~N(μ=100, σ=12). | <b>1.</b> C<sub>u</sub>=7−4=$3, C<sub>o</sub>=4−0=$4 | <b>2.</b> CF = 3/(3+4) = 3/7 ≈ <b>0.4286 &lt; 0.50</b> | <b>3. Symmetry Trick:</b> 1−0.4286 = 0.5714 → positive z-table Row 0.1 + Col 0.08 ⇒ z'=+0.18 → flip sign <b>z*=−0.18</b> | <b>4.</b> n* = 100 + (−0.18)(12) = 100−2.16 = <b>97.84 (98 copies)</b>.</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 4 [S15] M&amp;S Sweater (Weekly EOQ + LT):</b> D=100/wk, S=$5,000/order, C=$400, i=1%/wk, L=1 wk. | <b>1.</b> H = 400×1% = <b>$4/wk</b> | <b>2.</b> Q* = √(2×100×5000 / 4) = √250,000 = <b>500 sweaters</b> | <b>3. Metrics:</b> Time b/w orders = Q*/D = 500/100 = <b>5 wks</b> | Wkly Ord = (100/500)×5000 = <b>$1,000/wk</b> = Wkly Hold = (500/2)×4 (TC=$2,000/wk) | Avg cycle time = (Q*/2)/D = 250/100 = <b>2.5 wks</b> | ROP = D×L = 100×1 = <b>100 sweaters</b> (order at wks 4, 9, 14; arrives at wks 5, 10, 15).</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 5 [S15/16] George Heinrich (Annual EOQ + 2× Demand):</b> Yr 1: D=18,000/yr, <span class="red">C=$500 (distractor!)</span>, S=$100, H=$5/yr, 360d/yr, L=4d. | <b>Yr 1:</b> Q<sub>1</sub>* = √(2×18000×100/5) = √720,000 = <b>848.5 (849)</b> | Hold = Ord = <b>$2,121.3</b> (TC=$4,242.6) | N = <b>21.2</b> | ROP = (18000/360)×4 = 50×4 = <b>200 units</b>. | <b>Yr 2 (D=36,000, 2×):</b> Q<sub>2</sub>* = √1,440,000 = <b>1,200</b> | Hold = Ord = <b>$3,000</b> (TC=$6,000) | N = <b>30.0</b>. | <b>Insight:</b> D×2 (+100%) ⇒ Q*, N, TC ×√2 (<b>1.414×, +41.4%</b>).</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 6 [S16] M&amp;S Revisited (Uncertain Demand, 85% SL):</b> D=100/wk, σ=20/wk, L=0.5 wk, S=$5,000, H=$4/wk, SL=85%. | <b>1.</b> Look up 0.8500 → closest larger is 0.8508 ⇒ <b>z*=1.04</b> | <b>2.</b> DL = 100×0.5 = <b>50</b> | <b>3.</b> SS = 1.04×20×√0.5 = 1.04×20×0.7071 = <b>14.71 ≈ 15</b> | <b>4.</b> ROP* = 50+14.71 = <b>64.71 ≈ 65 sweaters</b> (order Q*=500 when stock hits 65).</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 7 [S16] Production Mgr (98% vs. 99% SL):</b> 15,600/yr ⇒ D=300/wk, σ=90/wk, L=4 wks, S=$31.20, H=$0.10/yr. | DL = 300×4 = <b>1,200</b>; σ<sub>L</sub> = 90×√4 = 90×2 = <b>180</b>. | <b>Part 1 (98% SL):</b> 0.9803 ⇒ z*=<b>2.06</b> | SS<sub>98</sub> = 2.06×180 = 370.8 ≈ <b>371</b> | ROP*<sub>98</sub> = 1200+371 = <b>1,571</b>. | <b>Part 2 (99% SL):</b> 0.9901 ⇒ z*=<b>2.33</b> | SS<sub>99</sub> = 2.33×180 = 419.4 ≈ <b>419</b> | ROP*<sub>99</sub> = 1200+419 = <b>1,619</b>. | <b>SS Jump:</b> (419−371)/371 = 48/371 = <b>+12.94%</b> for just +1% SL! (Note: 99.9% SL → SS=<b>556</b>, +137 more).</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 8 [S16] Mr. Choi &amp; Ms. Chow (Pooling):</b> c=$3, r=$7, s=$0; each indep. N(100, 12). | <b>1.</b> C<sub>u</sub>=7−3=$4, C<sub>o</sub>=3−0=$3 | CF = 4/(4+3) = 4/7 ≈ <b>0.5714</b> ⇒ <b>z*=+0.18</b> (&gt;0, pooling saves stock). | <b>2. Separate (Before Marriage):</b> Each = 100+0.18(12) = 102.16 | Total = <b>204.32</b> (Mean=200, SS=<b>4.32</b>). | <b>3. Pooled (Merged, M=2):</b> μ<sub>1+2</sub>=200 | σ<sub>1+2</sub> = √(12²+12²) = √288 = 12√2 ≈ <b>16.97</b> (&lt;24) | n<sub>1+2</sub>* = 200+0.18(16.97) = <b>203.05</b> (SS=<b>3.05</b>). | <b>Savings:</b> SS drops 4.32→3.05 = 1−1/√2 = <b>29.3% reduction</b>.</p>
+    </div>
+  </div>
+
+  <!-- COL 2: SESSIONS 17–19 WORKED NUMERICALS -->
+  <div class="col">
+    <h1>S17–19: WORKED NUMERICALS</h1>
+
+    <div class="ex">
+      <p><b>Ex 1 [S17] SMA, WMA &amp; Exp. Smoothing:</b> Wks 1–12: 650, 678, 720, 785, 859, 920, 850, 758, 892, 920, 789, 844. | <b>SMA (Wk 13):</b> n=3: (844+789+920)/3 = <b>851.0</b> | n=9: (844+…+785)/9 = <b>846.3</b>. | <b>WMA (Wk 4, n=3):</b> w=(0.5, 0.3, 0.2) ⇒ 0.5(720)+0.3(678)+0.2(650) = 360+203.4+130 = <b>693.4</b> (vs SMA 682.7; catches upward trend faster). | <b>Exp. Smoothing:</b> F<sub>t−1</sub>=1050, A<sub>t−1</sub>=1000, α=0.05 ⇒ F<sub>t</sub> = 1050 + 0.05(1000−1050) = <b>1,047.5</b>. | <b>Weight Decay (t−1, t−2, t−3):</b> α=0.1 → (.10, .09, .081) | α=0.5 → (.50, .25, .125) | α=0.9 → (.90, .09, .009).</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 2 [S17] Wine Pricing OLS:</b> 25 obs of growing-season temp (x) vs. wine price (y) ⇒ <b>Y = 0.6351x − 3.4178</b>. Every +1°C temp predicts +$0.6351 price.</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 3 [S17] McDonald's MAD &amp; Tracking Signal ($M):</b></p>
+      <table>
+        <tr><th>Mo</th><th>Act</th><th>F1</th><th>Err1</th><th>MAD1</th><th>TS1</th><th>F2</th><th>Err2</th><th>MAD2</th><th>TS2</th></tr>
+        <tr><td>1</td><td>100</td><td>60</td><td>+40</td><td>40.0</td><td>1.00</td><td>100</td><td>0</td><td>0.0</td><td>0.00</td></tr>
+        <tr><td>2</td><td>100</td><td>130</td><td>−30</td><td>35.0</td><td>0.29</td><td>100</td><td>0</td><td>0.0</td><td>0.00</td></tr>
+        <tr><td>3</td><td>200</td><td>200</td><td>0</td><td>23.3</td><td>0.43</td><td>150</td><td>+50</td><td>16.7</td><td>3.00</td></tr>
+        <tr><td>4</td><td>200</td><td>270</td><td>−70</td><td>35.0</td><td>−1.71</td><td>200</td><td>0</td><td>12.5</td><td>4.00</td></tr>
+        <tr><td>5</td><td>400</td><td>340</td><td>+60</td><td><b>40.0</b></td><td><b>0.00</b></td><td>250</td><td>+150</td><td><b>40.0</b></td><td><span class="red">+5.00</span></td></tr>
+      </table>
+      <p><b>Result:</b> Both have MAD=40, but <b>Method 1</b> is unbiased (ΣErr=0, TS∈[−1.71, 1.00]) while <b>Method 2</b> is <span class="red">out of control (TS=+5 &gt; +3, systematic under-forecasting)</span>.</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 4 [S18] HK–London Flight (Protection Level):</b> Cap=335, f<sub>1</sub>=$7,950, f<sub>2</sub>=$5,250, D<sub>B</sub>~N(25, 5²). | C<sub>u</sub>=2700, C<sub>o</sub>=5250 ⇒ CF = 2700/7950 ≈ <b>0.3396 &lt; 0.5</b>. | <span class="red">Symmetry:</span> 1−0.3396 = 0.6604 → z'≈0.41 ⇒ <b>z*=−0.41</b>. | Q* = 25+(−0.41)(5) = 22.95 ≈ <b>23 seats</b> protected. | <b>Booking Limit</b> = 335−23 = <b>312 seats</b>.</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 5 [S18] Marina Bay Sands (Discrete CDF):</b> Cap=150, f<sub>1</sub>=$120, f<sub>2</sub>=$50. CF = (120−50)/120 = 70/120 ≈ <b>0.5833</b>.</p>
+      <table>
+        <tr><th>D<sub>B</sub> (Q)</th><th>90</th><th>100</th><th>110</th><th>120</th><th>130</th><th>140</th></tr>
+        <tr><td>Pr</td><td>.10</td><td>.15</td><td>.15</td><td>.20</td><td>.25</td><td>.15</td></tr>
+        <tr><td>F(Q)</td><td>.10</td><td>.25</td><td>.40</td><td><b>.60</b></td><td>.85</td><td>1.00</td></tr>
+      </table>
+      <p>First F(Q)≥0.5833 ⇒ <b>Q*=120</b> protected. <span class="red">EXAM TRAP:</span> Question asks agency rooms (Booking Limit) = 150−120 = <b>30 rooms (Option a)</b>!</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 6 [S18] HK–Singapore Overbooking:</b> Cap=100, No-shows~N(20, 10²), Price=$105, Penalty=$405 ($200 airline+$105 free+$100 ill-will). | C<sub>u</sub>=105, <span class="red">C<sub>o</sub>=405−105=300</span> ⇒ CF = 105/405 ≈ <b>0.2593 &lt; 0.5</b>. | Symmetry: 1−0.2593 = 0.7407 → 0.7422 (z'=0.65) ⇒ <b>z*=−0.65</b>. | X* = 20+(−0.65)(10) = <b>13.5 seats</b> ⇒ Sell <b>113–114 tickets</b> (25.9% bumping risk).</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 7 [S18/19] HKUST BBA Admissions:</b> Target=120, Non-accept~N(10, 5²). | <b>(a) 120 admitted, Pr(Class≤105):</b> ⇔ Pr(No-accept ≥ 15). z = (15−10)/5 = +1.00 → F(1.00)=0.8413 ⇒ Right tail = 1−0.8413 = <b>15.87%</b>. | <b>(b) C<sub>o</sub> = 5C<sub>u</sub>:</b> <span class="red">(Direct ratio—do NOT subtract!)</span> CF = C<sub>u</sub>/(C<sub>u</sub>+5C<sub>u</sub>) = <b>1/6 ≈ 0.1667</b>. Symmetry: 1−0.1667 = 0.8333 → 0.8340 (z'=0.97) ⇒ <b>z*=−0.97</b>. X* = 10+(−0.97)(5) = <b>5.15 ≈ 5</b> ⇒ Make 120+5 = <b>125 offers</b>.</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 8 [S19] Textbook WTP &amp; Linear Fit:</b></p>
+      <table>
+        <tr><th>WTP ($)</th><th>80</th><th>70</th><th>60</th><th>50</th><th>40</th><th>30</th><th>20</th></tr>
+        <tr><td>Freq / Cum D</td><td>10/10</td><td>12/22</td><td>14/36</td><td>28/64</td><td>20/<b>84</b></td><td>10/94</td><td>6/100</td></tr>
+        <tr><td>Rev ($)</td><td>800</td><td>1540</td><td>2160</td><td>3200</td><td><b>3360</b></td><td>2820</td><td>2000</td></tr>
+      </table>
+      <p>Discrete peak: <b>p*=$40</b> ($3,360). | OLS fit: (a,b)=(141.1, 1.65) ⇒ p* = 141.1/(2×1.65) = <b>$42.75</b> (R=$3,017; misspecification gap).</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 9 [S19] Cafe Tea (p<sub>1</sub>) &amp; Coffee (p<sub>2</sub>) Multiproduct:</b> D<sub>1</sub>=100−p<sub>1</sub>+0.5p<sub>2</sub>, D<sub>2</sub>=120+0.5p<sub>1</sub>−p<sub>2</sub> (b=1, c=0.5). | <b>Indep (Shortcut):</b> p<sub>1</sub>=(100+0.5p<sub>2</sub>)/2 = 50+0.25p<sub>2</sub>; p<sub>2</sub>=60+0.25p<sub>1</sub> ⇒ <b>(69.3, 77.3)</b>, Rev = <b>$10,787.5</b>. | <b>Joint (2× Cross-Term!):</b> p<sub>1</sub>=(100+1p<sub>2</sub>)/2 = 50+0.5p<sub>2</sub>; p<sub>2</sub>=60+0.5p<sub>1</sub> ⇒ Plug-in: p<sub>1</sub>=50+0.5(60+0.5p<sub>1</sub>) ⇒ 0.75p<sub>1</sub>=80 ⇒ <b>p<sub>1</sub>*=$106.7, p<sub>2</sub>*=$113.3</b>, Rev = <b>$12,133.3 (+$1,346 / +12.5%!)</b>.</p>
+    </div>
+  </div>
+
+  <!-- COLS 3–5: PLACEHOLDERS FOR FUTURE BATCHES -->
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+
+</div>
+
+</body>
+</html>
