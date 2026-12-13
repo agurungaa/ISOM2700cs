@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>ISOM 2700 Final Exam Cheat Sheet (Batches 1–2: Sessions 14–19)</title>
+<title>ISOM 2700 Final Exam Cheat Sheet (Batches 1–3: Sessions 14–22)</title>
 <style>
   @page {
     size: A4 landscape;
@@ -151,7 +151,7 @@
     </div>
   </div>
 
-  <!-- COL 2: SESSIONS 17–19 THEORY & FORMULAS -->
+  <!-- COL 2: SESSIONS 17–19 THEORY & FORMULAS (INTACT) -->
   <div class="col">
     <h1>S17–19: DEMAND &amp; REVENUE MANAGEMENT</h1>
 
@@ -201,8 +201,52 @@
     </div>
   </div>
 
-  <!-- COLS 3–5: PLACEHOLDERS FOR FUTURE BATCHES -->
-  <div class="col"></div>
+  <!-- COL 3: SESSIONS 20–22 THEORY & FORMULAS -->
+  <div class="col">
+    <h1>S20–22: SUPPLY CHAIN MANAGEMENT</h1>
+
+    <h2>Part 1: SC Flows, Beer Game &amp; Bullwhip [S20]</h2>
+    <div class="sec">
+      <p><b>3 Flows:</b> <b>Material</b> (Up→Down) | <b>Cash</b> (Down→Up) | <b>Info</b> (Bidirectional). | <b>Optimization:</b> <b>Local</b> = each firm acts solo | <b>Sequential</b> = Down→Up (Retail→Dist→Mfg→Proc), still distorts w/o coordination. | <b>Beer Game (4-tier, L=2 wks):</b></p>
+      <div class="formula">Inv<sub>t</sub> = Inv<sub>t−1</sub> + Order<sub>t−2</sub> − D<sub>t</sub> &nbsp;(Inv&gt;0: Hold h | Inv&lt;0: Backlog b)</div>
+      <p><b>Bullwhip Effect:</b> Order variability amplifies upstream even when consumer demand is steady. | <b>4 Causes:</b> (1) Independent/myopic decisions | (2) Long lead times (L) | (3) Bad forecasting / no info sharing (upstream only sees orders) | (4) Rationing &amp; shortage gaming (exaggerated orders). | <b>Consequences:</b> Contagious bad forecasts, high h/b costs, stockouts, overtime/expediting. | <b>Remedies:</b> Info sharing (<b>EDI, RFID</b>), LT reduction, centralized ordering / fewer tiers, channel alignment (demand-driven factory).</p>
+    </div>
+
+    <h2>Part 2: Double Marginalization &amp; Pricing [S21]</h2>
+    <div class="sec">
+      <p><b>Double Marginalization:</b> Upstream adds margin (<b>w &gt; c</b>) + Downstream adds margin (<b>p &gt; w</b>) ⇒ retail price too high, D(p) too low, total SC profit shrinks. For linear demand D(p) = a − p:</p>
+      <div class="formula">Centralized (First-Best): p* = (a + c)/2 &nbsp;|&nbsp; Decentr.: w* = (a + c)/2, p* = (a + w)/2</div>
+      <div class="formula">Rev. Sharing Coord.: w = (1 − y)c &nbsp;|&nbsp; Win-Win: y ∈ [y<sub>min</sub>, y<sub>max</sub>]</div>
+      <p><b>Why it works:</b> Π<sub>R</sub> = ((1−y)p − (1−y)c)D(p) = (1−y)Π<sub>SC</sub>(p) ⇒ retailer picks exact First-Best p*! <span class="red">TRAP:</span> Supplier sets <b>w &lt; c</b> (below cost) and profits from revenue share y. Both sign iff Π<sub>S</sub>(y) ≥ Π<sub>S,dec</sub> &amp; Π<sub>R</sub>(y) ≥ Π<sub>R,dec</sub>.</p>
+    </div>
+
+    <h2>Part 3: Newsvendor SC Coordination [S21–22]</h2>
+    <div class="sec">
+      <p>Under Wholesale (w), retailer bears all unsold risk (C<sub>o</sub>=w, C<sub>u</sub>=p−w) ⇒ <span class="red">orders LESS than First-Best</span>. Revenue Sharing (w, y) restores First-Best by matching CF<sub>R</sub> = CF<sub>FB</sub>:</p>
+      <div class="formula">First-Best: CF = (p − c)/p &nbsp;|&nbsp; Wholesale: CF<sub>R</sub> = (p − w)/p</div>
+      <div class="formula">Rev. Sharing: w = (1−y)c → CF<sub>R</sub> = [p(1−y) − w] / [p(1−y)]</div>
+      <div class="formula">E[Π] = p·E[min(D, q)] + s·E[q − min(D, q)] − w·q</div>
+      <p><span class="red">TRAP (Discrete E[Π]):</span> E[Leftover] = q − E[min(D,q)]. For D≥q, Sales=q &amp; Leftover=0!</p>
+    </div>
+
+    <h2>Part 4: Bipartite Fulfillment LP [S22]</h2>
+    <div class="sec">
+      <p>M Fulfillment Centers (Cap S<sub>j</sub>) × N Regions (Dem D<sub>i</sub>); x<sub>i,j</sub> = units shipped FC j → Region i; r<sub>i</sub> = rev/unit; t<sub>i,j</sub> = transport cost.</p>
+      <div class="formula">max Σ<sub>i</sub> r<sub>i</sub> Σ<sub>j</sub> x<sub>i,j</sub> − Σ<sub>i</sub> Σ<sub>j</sub> t<sub>i,j</sub> x<sub>i,j</sub></div>
+      <div class="formula">s.t. Dem: Σ<sub>j</sub> x<sub>i,j</sub> ≤ D<sub>i</sub> &nbsp;|&nbsp; Cap: Σ<sub>i</sub> x<sub>i,j</sub> ≤ S<sub>j</sub> &nbsp;|&nbsp; x<sub>i,j</sub> ≥ 0</div>
+      <p><b>Unit Net-Margin Logic:</b> Prioritize highest <b>(r<sub>i</sub> − t<sub>i,j</sub>)</b> routes. <span class="red">TRAP:</span> When ΣS<sub>j</sub> &lt; ΣD<sub>i</sub> (scarce cap), pure profit-max LP rationally gives <b>0 units</b> to lowest-margin region unless a min service-level constraint or local FC is added.</p>
+    </div>
+
+    <h2>Part 5: Matching &amp; Gale-Shapley [S22]</h2>
+    <div class="sec">
+      <p>1-to-1 matching (N men, N women, strict prefs; e.g., Uber, kidneys, residency). | <b>Blocking Pair (Unstable):</b> Unmatched (m, w) who <i>both</i> prefer each other over current partners ⇒ elope! | <b>Non-Uniqueness:</b> Multiple stable matchings can exist.</p>
+      <div class="formula">Gale-Shapley: (1) Unmarried Propose → (2) Accept Best / Divorce → (3) Cross Off</div>
+      <p>Propose to each person ≤ 1×; bad suitor &gt; single. Always terminates in finite steps w/ a stable matching. | <span class="red">GOLDEN THEOREM ("Be Proactive!"):</span> Proposing side ALWAYS gets <b>Proposer-Optimal</b> stable matching; receiving side gets <b>Receiver-Pessimal</b>!</p>
+      <p class="red">[SLIDE] Effective contract must be verifiable &amp; enforceable | w is an internal transfer (does NOT change total SC profit; only q* matters) | Long-run avg inflow = avg outflow, ONLY variability amplifies upstream | Returns (Buyback) contract also coordinates SC (S23).</p>
+    </div>
+  </div>
+
+  <!-- COLS 4–5: PLACEHOLDERS FOR SESSION 23 REVIEW & FINAL TRAPS -->
   <div class="col"></div>
   <div class="col"></div>
 
@@ -254,7 +298,7 @@
     </div>
   </div>
 
-  <!-- COL 2: SESSIONS 17–19 WORKED NUMERICALS -->
+  <!-- COL 2: SESSIONS 17–19 WORKED NUMERICALS (INTACT) -->
   <div class="col">
     <h1>S17–19: WORKED NUMERICALS</h1>
 
@@ -316,8 +360,59 @@
     </div>
   </div>
 
-  <!-- COLS 3–5: PLACEHOLDERS FOR FUTURE BATCHES -->
-  <div class="col"></div>
+  <!-- COL 3: SESSIONS 20–22 WORKED NUMERICALS -->
+  <div class="col">
+    <h1>S20–22: WORKED NUMERICALS (EX 1–6)</h1>
+
+    <div class="ex">
+      <p><b>Ex 1 [S20] Beer Game:</b> L=2, h=$0.50, b=$1.00, Init=8, Pipeline=0, D=(4,4,4,12).</p>
+      <table>
+        <tr><th>Scenario</th><th>Orders (W1–4)</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>Cum Cost</th></tr>
+        <tr><td>No Info</td><td>0, 0, 0, 4</td><td>+4($2)</td><td>0($0)</td><td>−4($4)</td><td><span class="red">−16($16)</span></td><td><b>$22.00</b></td></tr>
+        <tr><td>Perfect</td><td>4, 12, 3, 10</td><td>+4($2)</td><td>0($0)</td><td>0($0)</td><td>0($0)</td><td><b>$2.00</b> (−90.9%)</td></tr>
+        <tr><td>Predicted</td><td>2, 8, 3, 6</td><td>+4($2)</td><td>0($0)</td><td>−2($2)</td><td>−6($6)</td><td><b>$10.00</b> (−54.5%)</td></tr>
+      </table>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 2 [S21] Toy Pricing Model (D = 10 − p, c = 2):</b> | <b>Centralized (FB):</b> p*=(10+2)/2=<b>6</b>, D=<b>4</b>, Π<sub>SC</sub>=(6−2)×4=<b>16</b>. | <b>Decentralized:</b> w*=(10+2)/2=<b>6</b>, p*=(10+6)/2=<b>8</b>, D=<b>2</b>, Π<sub>S</sub>=<b>8</b>, Π<sub>R</sub>=<b>4</b>, Π<sub>SC</sub>=<b>12</b> (−25%!). | <b>Rev. Sharing (y=0.75):</b> w=(1−0.75)(2)=<b>0.50</b> ⇒ p*=<b>6</b>, D=<b>4</b>, Π<sub>S</sub>=<b>12</b>, Π<sub>R</sub>=<b>4</b>, Π<sub>SC</sub>=<b>16</b>. | <b>Win-Win Range:</b> 16y≥8 &amp; 16(1−y)≥4 ⇒ <b>y ∈ [0.50, 0.75]</b>.</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 3 [S21/22] Newsvendor Contracts:</b> c=$100, p=$400, s=$0, D~N(1000, 200²).</p>
+      <table>
+        <tr><th>Contract</th><th>CF</th><th>q*</th><th>Π<sub>S</sub></th><th>Π<sub>R</sub></th><th>Total Π</th></tr>
+        <tr><td>First-Best</td><td>0.75</td><td>1,135</td><td>—</td><td>—</td><td><b>$278,576</b></td></tr>
+        <tr><td>Wholesale (w=300)</td><td>0.25</td><td>865</td><td>$173,020</td><td>$75,524</td><td>$248,544</td></tr>
+        <tr><td>Rev Share (w=30,y=.7)</td><td><b>0.75</b></td><td><b>1,135</b></td><td><b>$195,003</b></td><td><b>$83,573</b></td><td><b>$278,576</b></td></tr>
+      </table>
+      <p>Check: w=(1−0.7)(100)=$30; CF<sub>R</sub>=[400(0.3)−30]/120 = 90/120 = <b>0.75</b> (+$30,032 Win-Win!).</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 4 [S21/22] Discrete Expected Profit:</b> p=$115, w=$75, c=$35, s=$25; D: 800(.11), 1000(.11), 1200(.28), 1400(.22), 1600(.18), 1800(.10). | <b>q=1,400:</b> E[Sales]=.11(800)+.11(1000)+.28(1200)+.50(1400)=<b>1,234</b> ($141,910); E[Left]=1400−1234=<b>166</b> ($4,150); Cost=75×1400=$105,000 ⇒ <b>E[Π]=$41,060</b>. | <b>Optimal q*:</b> C<sub>u</sub>=40, C<sub>o</sub>=50 ⇒ CF=40/90=<b>0.444</b> ⇒ CDF(.50≥.444) at <b>q*=1,200</b>: E[Sales]=<b>1,134</b> ($130,410), E[Left]=<b>66</b> ($1,650), Cost=$90,000 ⇒ <b>E[Π]=$42,060</b> (+$1k).</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 5 [S22] Amazon China LP (r=$12; Cap=1,100 vs Dem=1,400):</b></p>
+      <table>
+        <tr><th>Region (Dem)</th><th>GZ (400)</th><th>BJ (350)</th><th>SH (350)</th><th>Fulfilled</th></tr>
+        <tr><td>South (350)</td><td><b>350</b> (t=$2)</td><td>0 ($10)</td><td>0 ($6)</td><td>350 (100%)</td></tr>
+        <tr><td>North (300)</td><td>0 ($9)</td><td><b>300</b> (t=$2)</td><td>0 ($5)</td><td>300 (100%)</td></tr>
+        <tr><td>East (450)</td><td><b>50</b> (t=$6)</td><td><b>50</b> (t=$5)</td><td><b>350</b> (t=$2)</td><td>450 (100%)</td></tr>
+        <tr><td>Southwest (300)</td><td>0 ($7)</td><td>0 ($8)</td><td>0 ($7)</td><td><span class="red">0 (0%!)</span></td></tr>
+      </table>
+      <p><b>Rev</b>=1100×$12=<b>$13,200</b> | <b>Cost</b>=700+600+700+300+250=<b>$2,550</b> | <b>Net Π = $10,650</b> (SW abandoned: margin $4–$5 &lt; East $6–$7).</p>
+    </div>
+
+    <div class="ex">
+      <p><b>Ex 6 [S22] Gale-Shapley 4×4:</b> Men: Al(Ad&gt;Di&gt;Ci&gt;Be), Ch(Be&gt;Di&gt;Ci&gt;Ad), Da(Ci&gt;Ad&gt;Be&gt;Di), Bo(Ad&gt;Be&gt;Ci&gt;Di). Women: Ad(Ch&gt;Al&gt;Bo&gt;Da), Be(Al&gt;Da&gt;Ch&gt;Bo), Ci(Bo&gt;Da&gt;Ch&gt;Al), Di(Da&gt;Bo&gt;Al&gt;Ch).</p>
+      <p><b>Men-Proposing (6 Iters):</b> <b>1:</b> Al→Ad, Ch→Be, Da→Ci, Bo→Ad (Ad picks Al, rejects Bo) | <b>2:</b> Bo→Be (Be prefers Ch&gt;Bo) | <b>3:</b> Bo→Ci (Ci prefers Bo&gt;Da, <span class="red">divorces Da!</span>) | <b>4:</b> Da→Ad (Ad prefers Al&gt;Da) | <b>5:</b> Da→Be (Be prefers Da&gt;Ch, <span class="red">divorces Ch!</span>) | <b>6:</b> Ch→Di (Di single, accepts). <b>Pairs:</b> <b>Al–Ad, Da–Be, Bo–Ci, Ch–Di</b> (Avg Rank: Men <b>2.25</b>, Women <b>2.25</b>).</p>
+      <p><b>Women-Proposing (1 Iter!):</b> All propose to #1: <b>Ad–Ch, Be–Al, Ci–Bo, Di–Da</b> (Avg Rank: Women <b>1.00</b>, Men <b>3.75</b>!).</p>
+    </div>
+  </div>
+
+  <!-- COLS 4–5: PLACEHOLDERS FOR SESSION 23 REVIEW & FINAL TRAPS -->
   <div class="col"></div>
   <div class="col"></div>
 
