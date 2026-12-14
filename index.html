@@ -170,7 +170,13 @@
       <p>2 indep. locations N(μ<sub>1</sub>, σ<sub>1</sub>²) &amp; N(μ<sub>2</sub>, σ<sub>2</sub>²), same C<sub>u</sub>, C<sub>o</sub> (same z*): <b>No Pooling:</b> n<sub>1</sub>*+n<sub>2</sub>* = (μ<sub>1</sub>+μ<sub>2</sub>) + z*(σ<sub>1</sub>+σ<sub>2</sub>) | <b>Pooling:</b> D<sub>1+2</sub>~N(μ<sub>1</sub>+μ<sub>2</sub>, σ<sub>1</sub>²+σ<sub>2</sub>²) ⇒ n<sub>1+2</sub>* = (μ<sub>1</sub>+μ<sub>2</sub>) + z*√(σ<sub>1</sub>²+σ<sub>2</sub>²). | <b>Pythagorean Diff:</b> (n<sub>1</sub>*+n<sub>2</sub>*) − n<sub>1+2</sub>* = z*·[(σ<sub>1</sub>+σ<sub>2</sub>) − √(σ<sub>1</sub>²+σ<sub>2</sub>²)] = z*·Δ (Δ≥0; hypotenuse &lt; sum of legs).</p>
       <div class="formula">Q*<sub>pool</sub> = Mμ + z*√M·σ &nbsp;|&nbsp; SS Reduction = 1 − 1/√M</div>
       <p>Mean (Mμ) unchanged; only SS shrinks. | <span class="red">TRAP (Sign of z*):</span> Pooling reduces stock <b>ONLY when z*&gt;0 (C<sub>u</sub>&gt;C<sub>o</sub>)</b>! If z*&lt;0 (C<sub>u</sub>&lt;C<sub>o</sub>), z*·Δ&lt;0 ⇒ pooling <i>increases</i> total order qty (less defensive under-ordering). | <b>Benchmarks:</b> M=2→29.3% | M=10→68.4% | M=100→90.0% | M=1000→96.8%. | <b>Managerial:</b> Diminishing marginal returns to centralization (10→1 saves 68.4%; 100→1000 adds only 6.8% vs. higher outbound shipping/slower delivery). <b>Insurance:</b> Pools thousands of indep. risks → highly predictable aggregate payout, tiny reserve per person.</p>
-    
+    </div>
+
+    <h2>Part 6: Payoff Shortcuts, ABC &amp; Review Systems</h2>
+    <div class="sec">
+      <div class="formula">Net Profit(Q,D) = C<sub>u</sub>·Q (if D≥Q) &nbsp;|&nbsp; C<sub>u</sub>·D − C<sub>o</sub>(Q−D) (if D&lt;Q)</div>
+      <p><b>Critical Ratio Strategy:</b> C<sub>u</sub>≫C<sub>o</sub> → CF→1 (Aggressive: order/protect more) | C<sub>u</sub>≪C<sub>o</sub> → CF→0 (Conservative: order/protect less) | C<sub>u</sub>=C<sub>o</sub> → CF=0.5 (Balanced: order μ). | <b>EOQ Core Assumptions:</b> Constant/known D,S,H,L; instantaneous receipt; no stockouts; no quantity discounts.</p>
+      <p><b>Q-System vs. P-System:</b> <b>Continuous (Q-System / EOQ-ROP):</b> fixed order qty Q*, variable time b/w orders, triggered at ROP | <b>Periodic (P-System):</b> fixed review interval T, variable order qty up to target level. | <b>ABC &amp; Cycle Counting:</b> <b>A</b> (high $ val, tight control, MTO, high SL) | <b>B</b> (moderate, ROP/Q, CTO, med/high SL) | <b>C</b> (low $ val, free issue, MTS, lower SL) | <b>Cycle Counting:</b> continuous SKU audit via RFID/barcodes without halting ops.</p>
     </div>
   </div>
 
@@ -222,6 +228,14 @@
       <div class="formula">2-Step Shortcut (Joint — 2× Cross-Term!): p<sub>1</sub> = (a<sub>1</sub> + 2c·p<sub>2</sub>)/(2b) | p<sub>2</sub> = (a<sub>2</sub> + 2c·p<sub>1</sub>)/(2b)</div>
       <p><b>Other Tactics:</b> <b>Markdown</b> = permanent price cut (deadline, obsolescence, seasonal, deterioration) vs. temp promotion | <b>Bundling</b> = package &lt; sum of parts (extracts varied WTP) | <b>Decoy Effect</b> = asymmetrically dominated option pushes high-margin choice | <b>Magic #9 (Charm)</b> = +24% avg sales boost.</p>
     </div>
+
+    <h2>Part 6: Time-Series Components, MAD Link &amp; Overbooking Cost</h2>
+    <div class="sec">
+      <p><b>4 Time-Series Components:</b> <b>Trend</b> (long-term up/down) | <b>Seasonal</b> (periodic ≤12m: weather/holidays) | <b>Cyclical</b> (multi-yr 2–10y business cycles) | <b>Irregular</b> (random noise/shocks). | <b>Horizon Data Rules:</b> SMA (6–12m, stationary) | WMA/ES (5–10 obs, stationary) | OLS (10–20 obs, trend/causal).</p>
+      <div class="formula">MAD ≈ 0.8σ &nbsp;(σ ≈ 1.25·MAD | ±3σ ≈ ±3.75·MAD)</div>
+      <p><b>Forecasting Frontier:</b> Accuracy vs. Interpretability — OLS/Decision Trees (high interpretability, lower accuracy) vs. Random Forest/SVM/Neural Nets (higher accuracy, "black box").</p>
+      <div class="formula">Discrete Overbooking Cost: C<sub>u</sub>(Y−X) if Y&gt;X (empty) &nbsp;|&nbsp; C<sub>o</sub>(X−Y) if Y&lt;X (bump)</div>
+    </div>
   </div>
 
   <!-- COL 3: SESSIONS 20–22 THEORY & FORMULAS (INTACT) -->
@@ -266,6 +280,14 @@
       <div class="formula">Gale-Shapley: (1) Unmarried Propose → (2) Accept Best / Divorce → (3) Cross Off</div>
       <p>Propose to each person ≤ 1×; bad suitor &gt; single. Always terminates in finite steps w/ a stable matching. | <span class="red">GOLDEN THEOREM ("Be Proactive!"):</span> Proposing side ALWAYS gets <b>Proposer-Optimal</b> stable matching; receiving side gets <b>Receiver-Pessimal</b>!</p>
       <p class="red">[SLIDE] Effective contract must be verifiable &amp; enforceable | w is an internal transfer (does NOT change total SC profit; only q* matters) | Long-run avg inflow = avg outflow, ONLY variability amplifies upstream | Returns (Buyback) contract also coordinates SC (S23).</p>
+    </div>
+
+    <h2>Part 6: Fisher's Product Matrix, Push/Pull &amp; Fulfillment Flow</h2>
+    <div class="sec">
+      <p><b>Fisher's Matrix:</b> <b>Functional</b> (predictable, &gt;2y life, 5–20% margin, 10% err, 1–2% stockout, 0% markdown → <b>Efficient/EOQ</b>) vs. <b>Innovative</b> (unpredictable, 3m–1y, 20–60% margin, 40–100% err, 10–40% stockout, 10–25% markdown → <b>Responsive/Newsvendor</b>).</p>
+      <p><b>Push vs. Pull Boundary:</b> Push (forecast-driven, upstream, MTS) meets Pull (order-driven, downstream, MTO/ATO) at the <b>decoupling point</b> (e.g., Dell ATO). | <b>E-Comm 5-Step Flow:</b> Inbound → FC → [Interm.-Mile LP] → Last-Mile Parcel Ctr → Carrier → Customer (48h target).</p>
+      <div class="formula">RS Profit Split: Π<sub>R</sub> + Π<sub>S</sub> = p·E[min(q,D)] − cq &nbsp;(w &amp; y cancel!)</div>
+      <p><b>Gale-Shapley Mechanics:</b> <span class="red">[TRAP]</span> Women cannot reject a single suitor ("bad suitor &gt; none"); matched men can't re-propose, matched women can divorce/upgrade; men propose to each woman ≤1× ⇒ guaranteed termination in <b>≤N² steps</b>.</p>
     </div>
   </div>
 
@@ -339,6 +361,13 @@
       <p><b>Pricing:</b> Single linear D=a−bp ⇒ p*=a/(2b). Multiproduct: Separate ∂R<sub>i</sub>/∂p<sub>i</sub>=0; Joint ∂(R<sub>1</sub>+R<sub>2</sub>)/∂p<sub>i</sub>=0. <span class="red">[TRAP]</span> Opposite cross-signs cancel in R<sub>1</sub>+R<sub>2</sub>; loser needs side-payment.</p>
       <p><b>SC LP &amp; Matching:</b> Scarce cap (ΣS<sub>j</sub>&lt;ΣD<sub>i</sub>) → lowest-margin (r<sub>i</sub>−t<sub>i,j</sub>) region gets 0. Gale-Shapley: Proposing = proposer-optimal; receiving = receiver-pessimal; non-unique; bipartite only (Roommate can have NO stable matching!).</p>
     </div>
+
+    <h2>4. High-Yield Traps &amp; Managerial Takeaways</h2>
+    <div class="sec">
+      <p><b>Retail KPIs [S14]:</b> Inv. turnover, inv. growth rate, payables-to-inventory ratio. | <span class="red">[TRAP] EOQ Tradeoff [S15]:</span> Halving Q doubles order frequency (D/Q) &amp; halves avg inv (Q/2); time b/w orders = Q*/D vs. avg unit time in inv = (Q*/2)/D.</p>
+      <p><b>Why Wholesale Under-Orders:</b> High w shifts leftover risk to retailer (C<sub>o</sub>↑, C<sub>u</sub>↓ ⇒ CF<sub>R</sub>&lt;CF<sub>FB</sub>); RS slashes w&lt;c so supplier shares downside risk. | <b>Why Joint Pricing Raises Substitute Prices:</b> Internalizes positive spillover (+p<sub>2</sub> in D<sub>1</sub>) when lost buyers switch to sister product.</p>
+      <p><b>Why 99%+ SL Is Dangerous:</b> Normal tail flattens near 1.0 → z* explodes (98%→99% jumps SS +12.94%; 100%→∞). | <b>Centralization Diminishing Returns:</b> 1→10 cuts SS 68.4%, 100→1000 adds only 6.8% vs. higher outbound shipping/slower delivery. | <b>Why Insurance &amp; Agg. Forecasting Work:</b> Risk pooling (√M·σ ≪ Mσ) cancels independent highs/lows.</p>
+    </div>
   </div>
 
 </div>
@@ -387,6 +416,13 @@
     <div class="ex">
       <p><b>Ex 8 [S16] Mr. Choi &amp; Ms. Chow (Pooling):</b> c=$3, r=$7, s=$0; each indep. N(100, 12). | <b>1.</b> C<sub>u</sub>=7−3=$4, C<sub>o</sub>=3−0=$3 | CF = 4/(4+3) = 4/7 ≈ <b>0.5714</b> ⇒ <b>z*=+0.18</b> (&gt;0, pooling saves stock). | <b>2. Separate (Before Marriage):</b> Each = 100+0.18(12) = 102.16 | Total = <b>204.32</b> (Mean=200, SS=<b>4.32</b>). | <b>3. Pooled (Merged, M=2):</b> μ<sub>1+2</sub>=200 | σ<sub>1+2</sub> = √(12²+12²) = √288 = 12√2 ≈ <b>16.97</b> (&lt;24) | n<sub>1+2</sub>* = 200+0.18(16.97) = <b>203.05</b> (SS=<b>3.05</b>). | <b>Savings:</b> SS drops 4.32→3.05 = 1−1/√2 = <b>29.3% reduction</b>.</p>
     </div>
+
+    <h2>Mock Q1–Q5: Rapid Inventory Drills</h2>
+    <div class="ex-tight"><b>Mock Q1 Bakery Disposal ($4):</b> c=$12, r=$20, d=$4. <span class="red">[TRAP]</span> C<sub>u</sub>=8, C<sub>o</sub>=12+4=16 ⇒ CF=8/24=<b>1/3</b>. Sort asc: D=100(.15) → D=200(.45≥.333) ⇒ <b>n*=200</b>.</div>
+    <div class="ex-tight"><b>Mock Q2 Normal vs 95% SL:</b> N(500,80), c=40, r=100, s=10. (a) C<sub>u</sub>=60, C<sub>o</sub>=30 → CF=2/3 (z=.43) ⇒ <b>535</b> | (b) ≤5% stockout = 95% SL (<span class="red">ignore costs!</span>, z=1.65) ⇒ <b>632</b>.</div>
+    <div class="ex-tight"><b>Mock Q3 Quarterly H &amp; 4× D Scaling:</b> D=12k/yr, S=$150, <span class="red">ignore C=$50</span>, H=$0.75/qtr ⇒ <b>$3/yr</b>. (a) Q*=√(2·12k·150/3)=<b>1,096</b>; ROP=(12k/300)×10=<b>400</b> | (b) D×4 ⇒ Q* &amp; ann. ord cost scale by √4 = <b>2×</b>.</div>
+    <div class="ex-tight"><b>Mock Q4 50% SS Cut:</b> N(200,40)/wk, L=4w, 98% SL (z=2.06). (a) μ<sub>L</sub>=800, σ<sub>L</sub>=80, SS=164.8, ROP*=<b>965</b> | (b) <span class="red">[TRAP]</span> SS/2=82.4 ⇒ z=82.4/80=1.03 ⇒ SL=<b>84.85%</b> (NOT 49%!).</div>
+    <div class="ex-tight"><b>Mock Q5 Pooling Reversal:</b> 2× N(400,50), c=80, r=100, s=20. C<sub>u</sub>=20, C<sub>o</sub>=60 → CF=.25 (z=<b>−.67</b>). Sep: 2×366.5=<b>733</b> vs. Pool: 800−.67(50√2)=<b>753</b> (<span class="red">pooling INCREASES stock!</span>).</div>
   </div>
 
   <!-- COL 2: SESSIONS 17–19 WORKED NUMERICALS (INTACT) -->
@@ -575,6 +611,14 @@
     <div class="ex-tight"><b>OA4 Q5 Toy Win-Win &amp; Q6 SJ/Cusano Grills:</b> Q5: <b>0.50 ≤ y ≤ 0.75</b>. | Q6 (c=100, w=185, p=250, s=62.5, N(10,5)): (a) Whl: CF=65/187.5=.3467 (z=−.394) ⇒ <b>8.03</b> | (b) FB: CF=150/187.5=.80 (z=.8416) ⇒ <b>14.21</b> | (c) RS (w=80, <span class="red">s=62.5 kept</span>): [250(1−y)−80]/[250(1−y)−62.5]=0.8 ⇒ <b>y=0.40</b>.</div>
 
     <div class="ex-tight"><b>S23 Discrete Retailer:</b> w=75, p=115, c=35, s=25. CF=40/90 → F(1200)=.50 ⇒ <b>q*=1200</b>; E[Π]=115(1134)+25(66)−75(1200)=<b>$42,060</b>.</div>
+
+    <h2>Mock Q6–Q11: Rapid RM &amp; SC Drills</h2>
+    <div class="ex-tight"><b>Mock Q6 Smoothing &amp; TS:</b> (a) F<sub>t</sub>=500+.25(560−500)=<b>515</b> | (b) MAD=20: TS<sub>A</sub>=+80/20=<b>+4.0</b> (<span class="red">&gt;+3 under-forecasting</span>); TS<sub>B</sub>=−10/20=<b>−0.5</b>.</div>
+    <div class="ex-tight"><b>Mock Q7 Standby s=$100:</b> 180 rms, f<sub>1</sub>=400, f<sub>2</sub>=200, s=100, N(70,20). C<sub>u</sub>=200, <span class="red">C<sub>o</sub>=200−100=100</span> → CF=2/3 (z=.43) ⇒ Q*=79 ⇒ <span class="red">BL=180−79=<b>101</b></span>.</div>
+    <div class="ex-tight"><b>Mock Q8 Overbooking:</b> 120 seats, P<sub>tkt</sub>=200, Pen=800, N(15,6). (a) C<sub>u</sub>=200, C<sub>o</sub>=600 → CF=.25 (z=−.67) ⇒ X*=11 ⇒ <b>131 tickets</b> | (b) C<sub>o</sub>=3C<sub>u</sub> gives same CF=.25 (<span class="red">don't subtract!</span>).</div>
+    <div class="ex-tight"><b>Mock Q9 Symmetric Drinks:</b> D<sub>1</sub>=80−p<sub>1</sub>+.5p<sub>2</sub>, D<sub>2</sub>=80+.5p<sub>1</sub>−p<sub>2</sub>. Indep: 80−1.5p=0 ⇒ <b>$53.33</b> | Joint: 80−p=0 ⇒ <b>$80.00</b> (internalizes substitute spillover).</div>
+    <div class="ex-tight"><b>Mock Q10 RS (s&gt;0) &amp; Buyback:</b> c=50, w=100, p=150, s=25. (a) CF<sub>FB</sub>=.80, CF<sub>R</sub>=.40 | (b) RS w=40 (<span class="red">s&gt;0</span>): [150(1−y)−40]/[150(1−y)−25]=.80 ⇒ <b>y=1/3</b> | (c) Buyback: 50/(150−r)=.80 ⇒ <b>r=$87.50</b>.</div>
+    <div class="ex-tight"><b>Mock Q11 Beer/LP/GS:</b> (a) Start=6, L=2, Ord(−2,−1,1)=(0,0,5), D=(4,4,10) ⇒ Wk1=+2, Wk2=−2, Wk3=<b>−7 ($7)</b> | (b) Scarce LP: Reg X lowest margin ($6) gets <b>0</b> | (c) GS: <b>F</b> (non-unique), <b>T</b> (proposer-opt), <b>F</b> (bipartite only).</div>
 
     <!-- IMAGE SLOT: <img src="test_graph.png" style="width: 100%; max-height: 25mm; object-fit: contain; display: block; margin: 0.5mm auto; border: 0.4pt solid #94a3b8;"> -->
   </div>
