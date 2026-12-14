@@ -14,11 +14,11 @@
     padding: 0;
   }
   body {
-    font-family: "Arial Narrow", Arial, sans-serif;
-    font-size: 4.3pt;
-    line-height: 1.01;
-    letter-spacing: -0.22pt;
-    color: #111;
+    font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+    font-size: 4.25pt;
+    line-height: 1.04;
+    letter-spacing: -0.12pt;
+    color: #000;
     background: #fff;
   }
   .page {
@@ -26,7 +26,7 @@
     height: 204mm;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 1mm;
+    gap: 1.5mm;
     page-break-after: always;
     overflow: hidden;
   }
@@ -34,34 +34,36 @@
     page-break-after: auto;
   }
   .col {
-    border-right: 0.35pt dashed #bbb;
-    padding-right: 0.7mm;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-right: 0.35pt dashed #b0bec5;
+    padding-right: 1mm;
   }
   .col:last-child {
     border-right: none;
     padding-right: 0;
   }
   h1 {
-    font-size: 5.4pt;
+    font-size: 5.0pt;
+    font-weight: 800;
     background: #003366;
     color: #fff;
-    padding: 0.4mm 0.7mm;
-    margin-bottom: 0.7mm;
-    letter-spacing: 0;
+    padding: 0.4mm 0.8mm;
+    margin-bottom: 0.5mm;
+    text-transform: uppercase;
   }
   h2 {
-    font-size: 4.8pt;
+    font-size: 4.7pt;
     background: #e6eef7;
     color: #003366;
-    border-left: 1.6pt solid #003366;
+    border-left: 1.5pt solid #003366;
     padding: 0.25mm 0.6mm;
-    margin: 0.8mm 0 0.4mm 0;
+    margin: 0.65mm 0 0.35mm 0;
   }
   .sec {
     border: 0.35pt solid #ccd6e0;
     padding: 0.5mm 0.7mm;
-    margin-bottom: 0.6mm;
+    margin-bottom: 0.55mm;
   }
   .formula {
     background: #fef08a;
@@ -69,8 +71,8 @@
     border-left: 2pt solid #b45309;
     color: #000;
     font-weight: 800;
-    font-size: 4.6pt;
-    padding: 0.3mm 0.5mm;
+    font-size: 4.5pt;
+    padding: 0.28mm 0.5mm;
     margin: 0.4mm 0;
     text-align: center;
   }
@@ -78,53 +80,44 @@
     border: 0.35pt solid #d4c494;
     border-left: 1.4pt solid #7a5c00;
     padding: 0.5mm 0.7mm;
-    margin-bottom: 0.6mm;
+    margin-bottom: 0.55mm;
   }
   .ex-tight {
     border: 0.3pt solid #d4c494;
     border-left: 1.3pt solid #7a5c00;
-    padding: 0.22mm 0.45mm;
-    margin-bottom: 0.25mm;
-    font-size: 3.95pt;
-    line-height: 1.0;
+    padding: 0.28mm 0.45mm;
+    margin-bottom: 0.32mm;
+    font-size: 4.05pt;
+    line-height: 1.02;
   }
   p {
-    margin-bottom: 0.4mm;
+    margin-bottom: 0.32mm;
   }
   .red {
-    color: #c00000;
-    font-weight: bold;
+    color: #b91c1c;
+    font-weight: 700;
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 0.35mm 0;
-    font-size: 4.0pt;
+    margin: 0.3mm 0;
+    font-size: 3.9pt;
+    line-height: 1.02;
   }
   th, td {
-    border: 0.3pt solid #888;
-    padding: 0.12mm 0.3mm;
+    border: 0.3pt solid #94a3b8;
+    padding: 0.2mm 0.35mm;
     text-align: center;
   }
   th {
-    background: #e6eef7;
-    color: #003366;
+    background: #e2e8f0;
+    font-weight: 700;
   }
-  .dtbl {
-    font-size: 3.85pt;
-    line-height: 1.01;
-  }
-  .dtbl th, .dtbl td {
-    padding: 0.15mm 0.25mm;
-    text-align: left;
-    vertical-align: top;
-  }
-  .dtbl th {
-    background: #003366;
-    color: #fff;
-    text-align: center;
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
+
 </head>
 <body>
 
