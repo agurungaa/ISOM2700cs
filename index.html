@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>ISOM 2700 Final Exam Cheat Sheet (Batches 1–3: Sessions 14–22)</title>
+<title>ISOM 2700 Final Exam Cheat Sheet (Complete: Sessions 14–23)</title>
 <style>
   @page {
     size: A4 landscape;
@@ -80,6 +80,14 @@
     padding: 0.5mm 0.7mm;
     margin-bottom: 0.6mm;
   }
+  .ex-tight {
+    border: 0.3pt solid #d4c494;
+    border-left: 1.3pt solid #7a5c00;
+    padding: 0.3mm 0.5mm;
+    margin-bottom: 0.35mm;
+    font-size: 4.25pt;
+    line-height: 1.01;
+  }
   p {
     margin-bottom: 0.4mm;
   }
@@ -101,6 +109,20 @@
   th {
     background: #e6eef7;
     color: #003366;
+  }
+  .dtbl {
+    font-size: 3.85pt;
+    line-height: 1.01;
+  }
+  .dtbl th, .dtbl td {
+    padding: 0.15mm 0.25mm;
+    text-align: left;
+    vertical-align: top;
+  }
+  .dtbl th {
+    background: #003366;
+    color: #fff;
+    text-align: center;
   }
 </style>
 </head>
@@ -201,7 +223,7 @@
     </div>
   </div>
 
-  <!-- COL 3: SESSIONS 20–22 THEORY & FORMULAS -->
+  <!-- COL 3: SESSIONS 20–22 THEORY & FORMULAS (INTACT) -->
   <div class="col">
     <h1>S20–22: SUPPLY CHAIN MANAGEMENT</h1>
 
@@ -246,9 +268,77 @@
     </div>
   </div>
 
-  <!-- COLS 4–5: PLACEHOLDERS FOR SESSION 23 REVIEW & FINAL TRAPS -->
-  <div class="col"></div>
-  <div class="col"></div>
+  <!-- COL 4: MASTER CONCEPTUAL TRAPS & EDGE CASES -->
+  <div class="col">
+    <h1>MASTER EXAM TRAPS &amp; EDGE CASES</h1>
+
+    <h2>[S14–16 INVENTORY TRAPS]</h2>
+    <div class="sec">
+      <p><span class="red">[TRAP] Target SL vs. Profit-Max:</span> If Q asks for target SL (e.g., 95% SL or ≤10% stockout), <b>IGNORE all costs</b> (c,r,s,H)—use z=normsinv(SL) directly! | <span class="red">[TRAP] Disposal/Holding in C<sub>o</sub>:</span> Unsold disposal fee d ⇒ add d; extra holding h + salvage s ⇒ C<sub>o</sub>=c−s+h; carryover next yr ⇒ C<sub>o</sub>=h (NOT c).</p>
+      <div class="formula">C<sub>o</sub> = c + d &nbsp;|&nbsp; ATC = C + √(2HS / D)</div>
+      <p><span class="red">[TRAP] Return Prob = CF:</span> Pr(leftover/returns) = Pr(D&lt;n*) = CF = SL; Pr(stockout) = 1 − SL. | <span class="red">[TRAP] Negative z* &amp; Pooling Reversal:</span> When C<sub>u</sub>&lt;C<sub>o</sub> ⇒ CF&lt;0.5 ⇒ z*&lt;0 (n*&lt;μ, σ↑→n*↓). Pooling w/ z*&lt;0 <b>INCREASES</b> total stock (n*<sub>1+2</sub> &gt; n*<sub>1</sub>+n*<sub>2</sub>) because √M·σ &lt; Mσ shrinks the negative buffer! | <span class="red">[TRAP] Discrete CDF &amp; Convolution:</span> Always sort demand <b>ascending</b> first (Ex5 Q4 is descending!). For 2-region discrete pooling, build exact convolution of D<sub>1</sub>+D<sub>2</sub> (cannot use √2·σ!). | <span class="red">[TRAP] EOQ Lead-Time &amp; Units:</span> LT does NOT appear in EOQ (OA3 Q1)! Match D &amp; H units ($2/3mo → $8/yr); H = physical + i·C; ignore C unless H=i·C. | <span class="red">[TRAP] Cutting SS by 50%:</span> Does NOT cut SL by 50%—recompute z<sub>new</sub> = SS<sub>new</sub>/(σ√L) → Φ(z<sub>new</sub>). Consolidating M warehouses w/ SAME total SS raises z by √M (OA3 Q5)!</p>
+    </div>
+
+    <h2>[S17–19 DEMAND &amp; RM TRAPS]</h2>
+    <div class="sec">
+      <p><span class="red">[TRAP] Forecasting Principles:</span> Accuracy <b>decreases</b> (NOT increases) as horizon ↑ (OA4 Q1). Smaller α / larger n → <b>less responsive / smoother</b> (NOT automatically more/less accurate). | <span class="red">[TRAP] MAD vs TS:</span> Identical MAD ≠ equal accuracy; TS &gt; +3 = under-forecasting (A&gt;F); TS &lt; −3 = over-forecasting (A&lt;F). | <span class="red">[TRAP] Protection Q* vs. Booking Limit:</span> Formula gives high-fare Q*; if asked "sell in advance / to agencies?", subtract <b>BL = Cap − Q*</b>! | <span class="red">[TRAP] Standby Salvage:</span> If unsold protected slot sells on standby for s, C<sub>u</sub>=f<sub>1</sub>−f<sub>2</sub> unchanged, but:</p>
+      <div class="formula">Protection w/ Standby: C<sub>o</sub> = f<sub>2</sub> − s</div>
+      <p><span class="red">[TRAP] Overbooking C<sub>o</sub> &amp; Total:</span> Gross penalty P ⇒ C<sub>o</sub>=P−Price (CF=Price/P); use overbooked class's price (ignore higher front-desk rate!). If <b>NET penalty</b> or direct ratio <b>C<sub>o</sub>=k·C<sub>u</sub></b>, do <b>NOT</b> subtract Price! Check if Q asks for extra X* or <b>Total = Cap + X*</b>. | <span class="red">[TRAP] Discrete Bumping &amp; Empty Rooms:</span> Bumping = no-shows &lt; X (Pr(Y≤X−1)≤α, check convention). "≥k rooms unoccupied" at Q ⇒ Pr(D<sub>B</sub> ≤ Q−k). | <span class="red">[TRAP] Asymmetric Multiproduct:</span> Opposite cross-price signs (+p<sub>2</sub> in D<sub>1</sub>, −p<sub>1</sub> in D<sub>2</sub>) <b>cancel in R<sub>1</sub>+R<sub>2</sub></b>! Joint pricing can hurt 1 vendor → needs side-payment.</p>
+    </div>
+
+    <h2>[S20–22 SUPPLY CHAIN &amp; MATCHING TRAPS]</h2>
+    <div class="sec">
+      <p><span class="red">[TRAP] Double Marginalization:</span> Under wholesale (w&gt;c), retailer has <b>higher C<sub>o</sub></b> (w−s &gt; c−s) and <b>lower C<sub>u</sub></b> (p−w &lt; p−c) ⇒ CF<sub>R</sub>&lt;CF<sub>FB</sub> ⇒ under-orders. Setting w=c = vertical integration (max SC profit), but Π<sub>S</sub>=$0. | <span class="red">[TRAP] Rev. Sharing Mechanism:</span> Key reason retailer orders more = <b>lower w</b> (often w&lt;c, OA4 Q4). When s&gt;0 is kept by retailer, w ≠ (1−y)c—match CF<sub>R</sub> = CF<sub>FB</sub>:</p>
+      <div class="formula">RS (s&gt;0): [p(1−y) − w] / [p(1−y) − s] = (p − c) / (p − s)</div>
+      <div class="formula">Return/Buyback (r): (p − w) / (p − r) = CF<sub>FB</sub></div>
+      <p><span class="red">[TRAP] Consignment / VMI:</span> If manufacturer owns stock, pays c, gets w if sold, salvages at s ⇒ Manufacturer uses <b>C<sub>u</sub>=w−c, C<sub>o</sub>=c−s</b> (NOT p; still &lt; First-Best!). | <span class="red">[TRAP] Roommate Matching:</span> Gale-Shapley only guarantees stability on <b>bipartite</b> graphs (men ↔ women); non-bipartite Roommate problem can have <b>NO stable matching</b>!</p>
+    </div>
+  </div>
+
+  <!-- COL 5: 5-SECOND EXAM-DAY DECISION TREE -->
+  <div class="col">
+    <h1>5-SECOND EXAM-DAY DECISION TREE</h1>
+
+    <h2>1. Which C<sub>u</sub> &amp; C<sub>o</sub> Formula Do I Use?</h2>
+    <table class="dtbl">
+      <thead>
+        <tr><th>Prompt Trigger</th><th>C<sub>u</sub></th><th>C<sub>o</sub></th><th>CF</th><th>Watch Out [TRAP]</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Target SL</b> ("95% SL", "≤10% stockout")</td><td>—</td><td>—</td><td>SL (or 1−SO)</td><td><span class="red">Ignore all c,r,s,H!</span> Distractors.</td></tr>
+        <tr><td><b>Std Newsvendor</b> (c, r, s)</td><td>r−c</td><td>c−s</td><td>(r−c)/(r−s)</td><td>Disposal d: c+d; hold h: c−s+h; carry: h.</td></tr>
+        <tr><td><b>Protection Level</b> (f<sub>1</sub>, f<sub>2</sub>)</td><td>f<sub>1</sub>−f<sub>2</sub></td><td>f<sub>2</sub></td><td>(f<sub>1</sub>−f<sub>2</sub>)/f<sub>1</sub></td><td>Standby s: <span class="red">C<sub>o</sub>=f<sub>2</sub>−s</span>.</td></tr>
+        <tr><td><b>Overbook (Gross P)</b> ("$405", "11w")</td><td>Price</td><td>P−Price</td><td>Price/P</td><td>Use overbooked class's price only.</td></tr>
+        <tr><td><b>Overbook (NET / Ratio)</b> ("C<sub>o</sub>=5C<sub>u</sub>")</td><td>Price (1)</td><td>Net (k)</td><td>1/(1+k)</td><td><span class="red">Do NOT subtract Price!</span></td></tr>
+        <tr><td><b>Wholesale</b> (w, p, s)</td><td>p−w</td><td>w−s</td><td>(p−w)/(p−s)</td><td>Always &lt; CF<sub>FB</sub>=(p−c)/(p−s).</td></tr>
+        <tr><td><b>Rev. Sharing</b> (y, w, s)</td><td>p(1−y)−w</td><td>w−s</td><td>[p(1−y)−w]/[p(1−y)−s]</td><td>s=0: w=(1−y)c. s&gt;0: set CF<sub>R</sub>=CF<sub>FB</sub>.</td></tr>
+        <tr><td><b>Return / Buyback</b> (r)</td><td>p−w</td><td>w−r</td><td>(p−w)/(p−r)</td><td>Set (p−w)/(p−r)=CF<sub>FB</sub> → solve r.</td></tr>
+        <tr><td><b>Consignment / VMI</b> (Mfg)</td><td>w−c</td><td>c−s</td><td>(w−c)/(w−s)</td><td>Mfg uses <span class="red">w−c, c−s</span> (NOT p).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. From CF to Final Answer (3-Step Execution)</h2>
+    <div class="sec">
+      <p><b>Step A — Continuous N(μ,σ) vs. Discrete Table:</b><br>
+      • <b>Normal:</b> CF ≥ 0.50 → look up CF directly (z*≥0) | CF &lt; 0.50 → look up <b>(1−CF)</b> → get z' → flip sign <b>z* = −z'</b>. Compute n* = μ + z*σ.<br>
+      • <b>Discrete:</b> <span class="red">[TRAP]</span> Sort demand <b>ASCENDING</b> first → sum F(x) → pick first x where <b>F(x) ≥ CF</b>.</p>
+      <p><b>Step B — Last-Second Filter (What is Asked?):</b><br>
+      • <b>Protection vs. Booking Limit:</b> Formula = Q*. "Sell early / to agencies?" → <b>BL = Cap − Q*</b>.<br>
+      • <b>Overbooking:</b> Formula = extra X*. "Total reservations / offers?" → <b>Total = Cap + X*</b>.<br>
+      • <b>Return / Leftover Prob:</b> Pr(leftover) = <b>CF</b> | Pr(stockout) = <b>1 − CF</b>.</p>
+      <p><b>Step C — Inventory Pooling Check:</b><br>
+      • <b>Normal (M identical):</b> μ<sub>pool</sub>=Mμ, σ<sub>pool</sub>=√M·σ; SS drops by <b>1 − 1/√M</b>.<br>
+      • <span class="red">[TRAP]</span> If z*&lt;0, pooling <b>INCREASES</b> total stock! If non-normal discrete, build exact convolution of D<sub>1</sub>+D<sub>2</sub>.</p>
+    </div>
+
+    <h2>3. EOQ, Forecasting, Pricing &amp; Matching Check</h2>
+    <div class="sec">
+      <p><b>EOQ &amp; SS:</b> Match units of D,H,σ,L FIRST! Q*=√(2DS/H) (ignore C unless H=iC; LT not in Q*) | Hold=Ord=√(2DSH)/2 | ATC=C+√(2HS/D) | ROP*=DL+z*σ√L. <span class="red">[TRAP]</span> Cut SS 50% → z<sub>new</sub>=SS<sub>new</sub>/(σ√L) → Φ(z<sub>new</sub>).</p>
+      <p><b>Forecasting:</b> Error=A−F | TS=Σ(A−F)/MAD. TS&gt;+3 → under-forecasting; TS&lt;−3 → over-forecasting. Smaller α / larger n = smoother, slower (not auto-more accurate).</p>
+      <p><b>Pricing:</b> Single linear D=a−bp ⇒ p*=a/(2b). Multiproduct: Separate ∂R<sub>i</sub>/∂p<sub>i</sub>=0; Joint ∂(R<sub>1</sub>+R<sub>2</sub>)/∂p<sub>i</sub>=0. <span class="red">[TRAP]</span> Opposite cross-signs cancel in R<sub>1</sub>+R<sub>2</sub>; loser needs side-payment.</p>
+      <p><b>SC LP &amp; Matching:</b> Scarce cap (ΣS<sub>j</sub>&lt;ΣD<sub>i</sub>) → lowest-margin (r<sub>i</sub>−t<sub>i,j</sub>) region gets 0. Gale-Shapley: Proposing = proposer-optimal; receiving = receiver-pessimal; non-unique; bipartite only (Roommate can have NO stable matching!).</p>
+    </div>
+  </div>
 
 </div>
 
@@ -360,7 +450,7 @@
     </div>
   </div>
 
-  <!-- COL 3: SESSIONS 20–22 WORKED NUMERICALS -->
+  <!-- COL 3: SESSIONS 20–22 WORKED NUMERICALS (INTACT) -->
   <div class="col">
     <h1>S20–22: WORKED NUMERICALS (EX 1–6)</h1>
 
@@ -412,9 +502,81 @@
     </div>
   </div>
 
-  <!-- COLS 4–5: PLACEHOLDERS FOR SESSION 23 REVIEW & FINAL TRAPS -->
-  <div class="col"></div>
-  <div class="col"></div>
+  <!-- COL 4: INVENTORY WORKED NUMERICALS (EX5, OA3, MOD 23) -->
+  <div class="col">
+    <h1>INVENTORY: EX5, OA3 &amp; MOD 23</h1>
+
+    <div class="ex-tight"><b>Ex5 Q1 Campus Publishing:</b> D=100k/yr, S=$250k, disc=$2/3mo → H=(2/3)×12=<b>$8/yr</b> (<span class="red">ignore C=$60</span>). Q*=√(2·100k·250k/8)=<b>79,057</b> | T=0.79 yr | Freq=<b>1.26/yr</b>.</div>
+
+    <div class="ex-tight"><b>Ex5 Q2 Vaccine Co:</b> D=1200/yr (100/mo), C=$720, S=$2400, H=$144/yr, L=0.5mo, p=$800. (i) Q*=<b>200</b> | (ii) T=200/1200=<b>2 mo</b> | (iii) ROP=0.5×100=<b>50</b> | (iv) ATC=720+√(2·144·2400/1200)=<b>$744</b> | (v) Profit=(800−744)×1200=<b>$67,200</b>.</div>
+
+    <div class="ex-tight"><b>Ex5 Q3 &amp; Q10 Goop Polymer:</b> N(250,125), r=$25, c=$10, <span class="red">disposal=$5</span>. (i) Q=150: z=−0.8 → F=0.212 ⇒ Pr(runout)=<b>78.8%</b> | (ii) 92% SL: z=1.41 ⇒ Q=<b>426</b> (Q10 95% SL: z=1.65 ⇒ Q=<b>456.3</b>) | (iii) C<sub>u</sub>=15, C<sub>o</sub>=10+5=<b>15</b> ⇒ CF=0.5, z=0 ⇒ Q*=<b>250</b>.</div>
+
+    <div class="ex-tight"><b>Ex5 Q4 Fashion Discrete:</b> c=70, r=100, s=60 → C<sub>u</sub>=30, C<sub>o</sub>=10 → CF=<b>0.75</b>. <span class="red">Sort asc:</span> 150(.15)→250(.40)→<b>350(.80≥.75)</b>→500(1.0) ⇒ <b>n*=350</b>.</div>
+
+    <div class="ex-tight"><b>Ex5 Q5 Tom Sunglasses:</b> N(200,125), r=$110. Opt1 (c=55,s=0): CF=0.5 ⇒ <b>n*=200</b> | Opt2 (c=65,s=53): C<sub>u</sub>=45, C<sub>o</sub>=12 → CF=45/57=<b>0.789</b> (z=0.80) ⇒ <b>n*=300.6</b>; <span class="red">Pr(return)=CF=78.9%</span>.</div>
+
+    <div class="ex-tight"><b>Ex5 Q6 Montanso Seed:</b> N(300k,106k), c=8, r=45, s=3. (i) C<sub>u</sub>=37, C<sub>o</sub>=5 → CF=0.881 (z=1.18) ⇒ <b>425.08k</b> | (ii) Stockout≤10% → SL≥0.90 (z=1.29) ⇒ <b>436.74k</b>.</div>
+
+    <div class="ex-tight"><b>Ex5 Q7 SKY Supermarkets (Pooling z*&lt;0):</b> 2 indep N(500,100), c=100, r=120, s=40. C<sub>u</sub>=20, C<sub>o</sub>=60 → CF=0.25 (z=<b>−0.67</b>). (i) Each=433 (Total=<b>866</b>) | (ii) Pooled: 1000+(−0.67)(100√2)=<b>905.25 kg</b> (<span class="red">&gt;866!</span>).</div>
+
+    <div class="ex-tight"><b>Ex5 Q8 Penn Bookstore:</b> 80% in-stock ⇒ Pr(stockout)=1−0.80=<b>20%</b>.</div>
+
+    <div class="ex-tight"><b>Ex5 Q9 vs. S23 Prod A vs B:</b> Same c,r,D; Prod B carryover C<sub>o</sub>=20%c. Ex5 Q9 (A salv=75%c → C<sub>o</sub>=25%c &gt; 20%c): <b>B higher</b> | S23 (A salv=85%c → C<sub>o</sub>=15%c &lt; 20%c): <b>A higher</b>.</div>
+
+    <div class="ex-tight"><b>Ex5 Q11 Weekly 300:</b> D=300/wk (15.6k/yr), σ=90/wk, S=31.2, H=0.1/yr, L=4wk. (i) Q*=<b>3120</b>; σ<sub>L</sub>=180; 99.98% SL (z=3.49) ⇒ ROP=1200+628=<b>1828</b> | (ii) Cut SS 50% → SS=314 ⇒ z=314/180=1.74 ⇒ SL=<b>95.91%</b>.</div>
+
+    <div class="ex-tight"><b>OA3 Q1 EOQ &amp; Lead Time:</b> LT 2d→8d ⇒ EOQ <b>remains the same</b> (L not in EOQ!).</div>
+
+    <div class="ex-tight"><b>OA3 Q2 Green Leaf Café:</b> D=80/mo (960/yr), S=$135, C=$30, phys=$1.20/mo, i=1%/mo. (1) H=1.20+30(1%)=<b>$1.50/mo</b> ⇒ Q*=√(2·80·135/1.5)=<b>120</b>; N=960/120=<b>8/yr</b> | (2) Mtn Roasters TC=28,800+1,080+1,080=<b>$30,960</b> vs Intl Dist (C=$24, Q=960, S=$2500, H=1.44/mo): TC=23,040+2,500+8,294.4=<b>$33,834.4</b> ⇒ Pick <b>Mountain Roasters</b>.</div>
+
+    <div class="ex-tight"><b>OA3 Q3 Date Travel Time (6:00pm):</b> N(30,10), C<sub>L</sub>=10, C<sub>E</sub>=1 → CF=10/11=0.9091 (z=1.335) ⇒ 30+13.35=<b>43.35 min</b> ⇒ Leave at <b>5:17 p.m.</b></div>
+
+    <div class="ex-tight"><b>OA3 Q4 / S23 2-Region Discrete Pooling:</b> Each D∈{0,20,40,60,80} p=0.2; c=20, r=80, s=11.81 → C<sub>u</sub>=60, C<sub>o</sub>=8.19 → CF=<b>0.88</b>. Sum D<sub>1</sub>+D<sub>2</sub> probs=0.04×{1,2,3,4,5,4,3,2,1} for {0…160} → CDF=0.88 at <b>Q*=120</b>.</div>
+
+    <div class="ex-tight"><b>OA3 Q5 4-Warehouse Consolidation:</b> 4 indep N(10,10), L=1, SL=95% (z=1.645). Total SS=4(1.645)(10)=<b>65.8</b>. Consolidated σ=√(4·10²)=<b>20</b> ⇒ z<sub>new</sub>=65.8/20=<b>3.29</b> ⇒ SL=<b>99.95%</b>!</div>
+
+    <div class="ex-tight"><b>S23 Elite Couture Handbags:</b> N(150,20), 95% SL (<span class="red">ignore c=28.5, r=150, s=20, h=40%c!</span>). z=1.64 ⇒ Q=150+1.64(20)=<b>182.8</b>.</div>
+  </div>
+
+  <!-- COL 5: DEMAND/RM & SUPPLY CHAIN NUMERICALS (EX6, EX7, OA4, MOD 23) -->
+  <div class="col">
+    <h1>RM &amp; SC: EX6, EX7, OA4 &amp; MOD 23</h1>
+
+    <div class="ex-tight"><b>Ex6 Q1 Inn at Penn:</b> 200 rms, f<sub>1</sub>=700, f<sub>2</sub>=300, N(60,50). (i) CF=400/700=0.5714 (z=0.18) ⇒ Q*=<b>69</b> | (ii) Q=80, Pr(≥5 empty)=Pr(D<sub>B</sub>≤75): z=0.3 ⇒ <b>61.79%</b>.</div>
+
+    <div class="ex-tight"><b>Ex6 Q2 JetRed Airways:</b> P=11w. (i) C<sub>u</sub>=w, C<sub>o</sub>=10w → CF=0.091 ⇒ F(4)=0.10 ⇒ <b>X*=4</b> | (ii) Pr(bump)≤5%: F(3)=0.04 ⇒ <b>X=4</b> (Q2-iv uses F(X)≤0.05 ⇒ X=3) | (v) X=6: E[empty]=1(.24)+2(.24)+3(.21)=<b>1.35</b>.</div>
+
+    <div class="ex-tight"><b>Ex6 Q3 HK4 TV Ads:</b> 25 slots, f<sub>1</sub>=10k, f<sub>2</sub>=4k. (i) CF=0.6 → Q*=13 ⇒ Adv BL=<b>12</b> | (ii) Standby s=2.5k: C<sub>o</sub>=1.5k → CF=0.8 → Q*=15 ⇒ BL=<b>10</b> | (iii) BL=10: Pr(standby)=Pr(D≤14)=<b>0.70</b> | (iv) Overbook w/ s=2.5k &amp; <span class="red">NET P=10k</span>: C<sub>u</sub>=1.5k, C<sub>o</sub>=10k → CF=0.1304 → F(6)=0.21 ⇒ X*=6 ⇒ Total=<b>31</b>.</div>
+
+    <div class="ex-tight"><b>Ex6 Q4 Airline Coach:</b> 230 seats, f<sub>1</sub>=440, f<sub>2</sub>=218 → CF=222/440=0.505 ⇒ F(52)=.510 ⇒ <b>Q*=52</b>; BL=<b>178</b>.</div>
+
+    <div class="ex-tight"><b>Ex6 Q5 Le Meridien SF:</b> 160 rms, f<sub>1</sub>=450, f<sub>2</sub>=200, N(60,42). CF=250/450=0.5556 (z=0.14) ⇒ Q*=<b>65.88 ≈ 66</b>.</div>
+
+    <div class="ex-tight"><b>Ex6 Q6 FashioNow WTP:</b> (i) Loyal: p=<b>$300</b>×145=<b>$43,500</b> | (ii) Campus: p=<b>$100</b>×245=<b>$24,500</b> (pro: ID check; con: tarnishes brand).</div>
+
+    <div class="ex-tight"><b>Ex6 Q7 SXY Store (Joint):</b> D<sub>A</sub>=400−10P<sub>A</sub>+4P<sub>B</sub>, D<sub>B</sub>=200+4P<sub>A</sub>−2P<sub>B</sub>. −20P<sub>A</sub>+8P<sub>B</sub>+400=0; 8P<sub>A</sub>−4P<sub>B</sub>+200=0 ⇒ <b>P<sub>A</sub>=200, P<sub>B</sub>=450, R=$85,000</b>.</div>
+
+    <div class="ex-tight"><b>OA4 Q2 DoubleTree Austin:</b> 150 rms, agency $50 (<span class="red">ignore $120!</span>), P=$260 → C<sub>u</sub>=50, C<sub>o</sub>=210 → CF=0.1923 → F(5)=.200 ⇒ X*=5 ⇒ Total=<b>155</b>.</div>
+
+    <div class="ex-tight"><b>OA4 Q3 HKUST Philharmonic:</b> (a) Discrete WTP: 75×72=$5,400 ⇒ <b>75 HKD</b> | (b) OLS a=140.27, b=0.984 ⇒ p*=<b>71.28 HKD</b>.</div>
+
+    <div class="ex-tight"><b>S23 Cafe (Asymmetric):</b> D<sub>1</sub>=100−p<sub>1</sub>+p<sub>2</sub>, D<sub>2</sub>=125−p<sub>1</sub>−p<sub>2</sub>. Sep: <b>(65,30)</b>, R=4225+900=<b>5125</b> | Joint (<span class="red">±p<sub>1</sub>p<sub>2</sub> cancels!</span>): <b>(50,62.5)</b>, R=5625+781.25=<b>6406.25</b>. Tea pays Coffee <b>$118.75</b>.</div>
+
+    <div class="ex-tight"><b>Ex7 Q1 Dan's Books:</b> c=16, w=20, p=28, s=14, N(1000,250). (i) Dan: CF=8/14=.5714 (z=.18) ⇒ <b>1,045</b> | (ii) FB: CF=12/14=.8571 (z=1.07) ⇒ <b>1,267.5</b> | (iii) Return r: 8/(28−r)=12/14 ⇒ <b>r=$18.67</b>.</div>
+
+    <div class="ex-tight"><b>Ex7 Q3 T/F:</b> c=35, w=75, p=115, s=25, N(250,125). w=75→231; w=85→CF=1/3 (z=−.44)→<b>195</b> (<span class="red">False &gt;200!</span>); p=135→265; w=35→FB.</div>
+
+    <div class="ex-tight"><b>Ex7 Q4 Headphones (VMI):</b> c=250, w=275, p=350, s=240, N(10k,2.1k). (i) Ret: CF=75/110 (z=.47) ⇒ <b>10,987</b> | (ii) FB: CF=100/110 (z=1.33) ⇒ <b>12,793</b> | (iii) <span class="red">Mfg VMI:</span> C<sub>u</sub>=25, C<sub>o</sub>=10 → CF=.7143 (z=.57) ⇒ <b>11,197 (11,188)</b>.</div>
+
+    <div class="ex-tight"><b>Ex7 Q5 Roommate:</b> 4 people, non-bipartite cycle ⇒ <b>No stable matching exists</b>.</div>
+
+    <div class="ex-tight"><b>OA4 Q5 Toy Win-Win &amp; Q6 SJ/Cusano Grills:</b> Q5: <b>0.50 ≤ y ≤ 0.75</b>. | Q6 (c=100, w=185, p=250, s=62.5, N(10,5)): (a) Whl: CF=65/187.5=.3467 (z=−.394) ⇒ <b>8.03</b> | (b) FB: CF=150/187.5=.80 (z=.8416) ⇒ <b>14.21</b> | (c) RS (w=80, <span class="red">s=62.5 kept</span>): [250(1−y)−80]/[250(1−y)−62.5]=0.8 ⇒ <b>y=0.40</b>.</div>
+
+    <div class="ex-tight"><b>S23 Discrete Retailer:</b> w=75, p=115, c=35, s=25. CF=40/90 → F(1200)=.50 ⇒ <b>q*=1200</b>; E[Π]=115(1134)+25(66)−75(1200)=<b>$42,060</b>.</div>
+
+    <!-- IMAGE SLOT: <img src="test_graph.png" style="width: 100%; max-height: 25mm; object-fit: contain; display: block; margin: 0.5mm auto; border: 0.4pt solid #94a3b8;"> -->
+  </div>
 
 </div>
 
