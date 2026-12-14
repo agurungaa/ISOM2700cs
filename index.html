@@ -15,9 +15,9 @@
   }
   body {
     font-family: "Arial Narrow", Arial, sans-serif;
-    font-size: 4.5pt;
-    line-height: 1.03;
-    letter-spacing: -0.2pt;
+    font-size: 4.3pt;
+    line-height: 1.01;
+    letter-spacing: -0.22pt;
     color: #111;
     background: #fff;
   }
@@ -69,8 +69,8 @@
     border-left: 2pt solid #b45309;
     color: #000;
     font-weight: 800;
-    font-size: 4.8pt;
-    padding: 0.35mm 0.6mm;
+    font-size: 4.6pt;
+    padding: 0.3mm 0.5mm;
     margin: 0.4mm 0;
     text-align: center;
   }
@@ -83,10 +83,10 @@
   .ex-tight {
     border: 0.3pt solid #d4c494;
     border-left: 1.3pt solid #7a5c00;
-    padding: 0.3mm 0.5mm;
-    margin-bottom: 0.35mm;
-    font-size: 4.25pt;
-    line-height: 1.01;
+    padding: 0.22mm 0.45mm;
+    margin-bottom: 0.25mm;
+    font-size: 3.95pt;
+    line-height: 1.0;
   }
   p {
     margin-bottom: 0.4mm;
@@ -235,6 +235,9 @@
       <div class="formula">MAD ≈ 0.8σ &nbsp;(σ ≈ 1.25·MAD | ±3σ ≈ ±3.75·MAD)</div>
       <p><b>Forecasting Frontier:</b> Accuracy vs. Interpretability — OLS/Decision Trees (high interpretability, lower accuracy) vs. Random Forest/SVM/Neural Nets (higher accuracy, "black box").</p>
       <div class="formula">Discrete Overbooking Cost: C<sub>u</sub>(Y−X) if Y&gt;X (empty) &nbsp;|&nbsp; C<sub>o</sub>(X−Y) if Y&lt;X (bump)</div>
+      <div class="formula">MSE = Σ(A−F)² / n &nbsp;|&nbsp; MAPE = (1/n)Σ(|A−F|/A)×100%</div>
+      <p><b>MSE</b> penalizes large outliers heavily; <b>MAPE</b> is scale-free (<span class="red">[TRAP]</span> always divide by Actual A<sub>i</sub>, never F<sub>i</sub>!). | <b>3 TS Profiles:</b> (1) Oscillating around 0 = unbiased/acceptable; (2) <span class="red">Steady one-way drift</span> (e.g. −2.7→+2.2) = poor even if |TS|&lt;3; (3) Rising &gt;+3 = chronic under-forecasting. | <b>Shortcuts:</b> Time-index mean <b>t̄ = (n+1)/2</b>; Exp. Smoothing init <b>F<sub>2</sub> = A<sub>1</sub></b> (never F<sub>1</sub>=0).</p>
+      <div class="formula">E[Cost(X)] = Pr(Y≤X)·C<sub>o</sub> + Pr(Y&gt;X)·C<sub>u</sub> &nbsp;(Check ⌊X*⌋ vs ⌈X*⌉!)</div>
     </div>
   </div>
 
@@ -288,6 +291,8 @@
       <p><b>Push vs. Pull Boundary:</b> Push (forecast-driven, upstream, MTS) meets Pull (order-driven, downstream, MTO/ATO) at the <b>decoupling point</b> (e.g., Dell ATO). | <b>E-Comm 5-Step Flow:</b> Inbound → FC → [Interm.-Mile LP] → Last-Mile Parcel Ctr → Carrier → Customer (48h target).</p>
       <div class="formula">RS Profit Split: Π<sub>R</sub> + Π<sub>S</sub> = p·E[min(q,D)] − cq &nbsp;(w &amp; y cancel!)</div>
       <p><b>Gale-Shapley Mechanics:</b> <span class="red">[TRAP]</span> Women cannot reject a single suitor ("bad suitor &gt; none"); matched men can't re-propose, matched women can divorce/upgrade; men propose to each woman ≤1× ⇒ guaranteed termination in <b>≤N² steps</b>.</p>
+      <p><b>Strategic Outsourcing:</b> Drivers = <b>Financial, Improvement, Organizational</b> (NOT Customer-driven). Keep <b>Strategic</b> differentiators in-house; outsource <b>Core</b> operational activities. <b>4 Risks:</b> data leak, coordination friction, hidden costs, loss of customer focus. | <b>5 Bullwhip Drivers:</b> demand signal processing, order batching, promos/forward buying, rationing/gaming, human overreaction.</p>
+      <p><b>GS Domino &amp; Strategic Lying:</b> <span class="red">[TRAP]</span> A single preference swap by a receiver can trigger divorces and flip Men-Optimal → Women-Optimal. GS is <b>strategy-proof for proposers</b>, NOT for receivers!</p>
     </div>
   </div>
 
@@ -368,6 +373,23 @@
       <p><b>Why Wholesale Under-Orders:</b> High w shifts leftover risk to retailer (C<sub>o</sub>↑, C<sub>u</sub>↓ ⇒ CF<sub>R</sub>&lt;CF<sub>FB</sub>); RS slashes w&lt;c so supplier shares downside risk. | <b>Why Joint Pricing Raises Substitute Prices:</b> Internalizes positive spillover (+p<sub>2</sub> in D<sub>1</sub>) when lost buyers switch to sister product.</p>
       <p><b>Why 99%+ SL Is Dangerous:</b> Normal tail flattens near 1.0 → z* explodes (98%→99% jumps SS +12.94%; 100%→∞). | <b>Centralization Diminishing Returns:</b> 1→10 cuts SS 68.4%, 100→1000 adds only 6.8% vs. higher outbound shipping/slower delivery. | <b>Why Insurance &amp; Agg. Forecasting Work:</b> Risk pooling (√M·σ ≪ Mσ) cancels independent highs/lows.</p>
     </div>
+
+    <h2>5. Quick-Lookup Comparative Statics</h2>
+    <table class="dtbl">
+      <thead>
+        <tr><th>Param Changed</th><th>Effect on Decision / Metric</th><th>[TRAP] Condition</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>σ↑</b> (Newsvendor)</td><td>n*↑ (z*&gt;0) | n*↓ (z*&lt;0) | same (z*=0)</td><td><span class="red">Check sign of z* first!</span></td></tr>
+        <tr><td><b>C↑</b> (EOQ)</td><td>Q* same (fixed H) | Q*↓ (H=iC)</td><td>Check if H depends on C!</td></tr>
+        <tr><td><b>D×k</b> (EOQ)</td><td>Q*, Freq, Cost ×√k | Cycle T ÷√k</td><td>Square-root scaling</td></tr>
+        <tr><td><b>L×k</b> (SS/ROP)</td><td>DL×k | SS×√k</td><td>Linear on DL, √L on SS</td></tr>
+        <tr><td><b>f<sub>2</sub>↑</b> (Protection)</td><td>C<sub>u</sub>↓, C<sub>o</sub>↑ ⇒ CF↓ ⇒ Q*↓, BL↑</td><td>Narrower gap → protect less</td></tr>
+        <tr><td><b>P↓</b> (Overbook)</td><td>C<sub>o</sub>↓ ⇒ CF↑ ⇒ X*↑</td><td>Cheaper bump → overbook more</td></tr>
+        <tr><td><b>w↑</b> (Wholesale)</td><td>q*<sub>FB</sub> same | q*<sub>R</sub>↓ | Π<sub>SC</sub>↓</td><td>Worse double marginalization</td></tr>
+        <tr><td><b>y↓</b> (Coord. RS)</td><td>w↑ | p*,q*,Π<sub>SC</sub> same | Π<sub>S</sub>↓,Π<sub>R</sub>↑</td><td>Pure profit-split knob</td></tr>
+      </tbody>
+    </table>
   </div>
 
 </div>
@@ -417,12 +439,18 @@
       <p><b>Ex 8 [S16] Mr. Choi &amp; Ms. Chow (Pooling):</b> c=$3, r=$7, s=$0; each indep. N(100, 12). | <b>1.</b> C<sub>u</sub>=7−3=$4, C<sub>o</sub>=3−0=$3 | CF = 4/(4+3) = 4/7 ≈ <b>0.5714</b> ⇒ <b>z*=+0.18</b> (&gt;0, pooling saves stock). | <b>2. Separate (Before Marriage):</b> Each = 100+0.18(12) = 102.16 | Total = <b>204.32</b> (Mean=200, SS=<b>4.32</b>). | <b>3. Pooled (Merged, M=2):</b> μ<sub>1+2</sub>=200 | σ<sub>1+2</sub> = √(12²+12²) = √288 = 12√2 ≈ <b>16.97</b> (&lt;24) | n<sub>1+2</sub>* = 200+0.18(16.97) = <b>203.05</b> (SS=<b>3.05</b>). | <b>Savings:</b> SS drops 4.32→3.05 = 1−1/√2 = <b>29.3% reduction</b>.</p>
     </div>
 
-    <h2>Mock Q1–Q5: Rapid Inventory Drills</h2>
-    <div class="ex-tight"><b>Mock Q1 Bakery Disposal ($4):</b> c=$12, r=$20, d=$4. <span class="red">[TRAP]</span> C<sub>u</sub>=8, C<sub>o</sub>=12+4=16 ⇒ CF=8/24=<b>1/3</b>. Sort asc: D=100(.15) → D=200(.45≥.333) ⇒ <b>n*=200</b>.</div>
-    <div class="ex-tight"><b>Mock Q2 Normal vs 95% SL:</b> N(500,80), c=40, r=100, s=10. (a) C<sub>u</sub>=60, C<sub>o</sub>=30 → CF=2/3 (z=.43) ⇒ <b>535</b> | (b) ≤5% stockout = 95% SL (<span class="red">ignore costs!</span>, z=1.65) ⇒ <b>632</b>.</div>
-    <div class="ex-tight"><b>Mock Q3 Quarterly H &amp; 4× D Scaling:</b> D=12k/yr, S=$150, <span class="red">ignore C=$50</span>, H=$0.75/qtr ⇒ <b>$3/yr</b>. (a) Q*=√(2·12k·150/3)=<b>1,096</b>; ROP=(12k/300)×10=<b>400</b> | (b) D×4 ⇒ Q* &amp; ann. ord cost scale by √4 = <b>2×</b>.</div>
-    <div class="ex-tight"><b>Mock Q4 50% SS Cut:</b> N(200,40)/wk, L=4w, 98% SL (z=2.06). (a) μ<sub>L</sub>=800, σ<sub>L</sub>=80, SS=164.8, ROP*=<b>965</b> | (b) <span class="red">[TRAP]</span> SS/2=82.4 ⇒ z=82.4/80=1.03 ⇒ SL=<b>84.85%</b> (NOT 49%!).</div>
-    <div class="ex-tight"><b>Mock Q5 Pooling Reversal:</b> 2× N(400,50), c=80, r=100, s=20. C<sub>u</sub>=20, C<sub>o</sub>=60 → CF=.25 (z=<b>−.67</b>). Sep: 2×366.5=<b>733</b> vs. Pool: 800−.67(50√2)=<b>753</b> (<span class="red">pooling INCREASES stock!</span>).</div>
+    <h2>Mock Q1–Q5, Q16 &amp; Q21–Q25: Inventory Drills</h2>
+    <div class="ex-tight"><b>Mock Q1 Bakery Disposal:</b> c=$12, r=$20, disposal $4; D: 400(.2), 300(.35), 200(.3), 100(.15). Find n*. | C<sub>u</sub>=8, C<sub>o</sub>=12+4=16 ⇒ CF=1/3; sort asc: F(200)=.45≥.333. | <b>Ans:</b> n*=200 <span class="red">[TRAP: add disposal to C<sub>o</sub> &amp; sort asc]</span></div>
+    <div class="ex-tight"><b>Mock Q2 Normal vs 95% SL:</b> N(500,80), c=40, r=100, s=10. Find (a) profit-max n*, (b) ≤5% stockout. | (a) CF=60/90=.667 (z=.43)→535; (b) 95% SL (z=1.65)→632. | <b>Ans:</b> (a) 535, (b) 632 <span class="red">[TRAP: ignore costs for target SL]</span></div>
+    <div class="ex-tight"><b>Mock Q3 Quarterly H &amp; 4× D:</b> D=12k/yr, S=$150, C=$50, H=$0.75/qtr, L=10d (300d/yr). Find Q*, ROP, &amp; 4× D effect. | H=0.75×4=$3/yr; Q*=√(2·12k·150/3)=1,096; ROP=40×10=400. | <b>Ans:</b> 1,096; 400; 2× <span class="red">[TRAP: convert H to /yr, ignore C]</span></div>
+    <div class="ex-tight"><b>Mock Q4 50% SS Cut:</b> N(200,40)/wk, L=4w, 98% SL (z=2.06). Find SS, ROP*, &amp; SL if SS halved. | μ<sub>L</sub>=800, σ<sub>L</sub>=80, SS=164.8, ROP*=965; SS/2=82.4→z=1.03→Φ=.8485. | <b>Ans:</b> 165, 965, 84.85% <span class="red">[TRAP: halving SS ≠ halving SL]</span></div>
+    <div class="ex-tight"><b>Mock Q5 Pooling Reversal:</b> 2 stores N(400,50), c=80, r=100, s=20. Separate vs Pooled? | CF=20/80=.25 (z=−.67); Sep=2(366.5)=733; Pool=800−.67(50√2)=753. | <b>Ans:</b> 753&gt;733 <span class="red">[TRAP: z*&lt;0 ⇒ pooling INCREASES stock]</span></div>
+    <div class="ex-tight"><b>Mock Q16 HK Airport Taxi:</b> c=200, r=350, N(10k,2k). (a) Pr(D&gt;12k), (b) 90% SL, (c) profit-max Q*. | (a) z=1→15.87%; (b) 10k+1.29(2k)=12,580; (c) CF=150/350=.4286 (z=−.18)→9,640. | <b>Ans:</b> 15.87%, 12,580, 9,640 <span class="red">[TRAP: (b) ignore costs; (c) z*&lt;0]</span></div>
+    <div class="ex-tight"><b>Mock Q21 σ Doubles (High vs Low Margin):</b> μ=100, σ: 20→40. Prod A CF=.80 (z=+.84), Prod B CF=.30 (z=−.52). | A: 116.8→133.6 (+16.8); B: 89.6→79.2 (−10.4). | <b>Ans:</b> A↑, B↓ <span class="red">[TRAP: σ↑ lowers n* when z*&lt;0]</span></div>
+    <div class="ex-tight"><b>Mock Q22 Salvage vs Carryover:</b> c=100, r=150. A salv 80%c vs B carryover h=15%c. (a) Higher n*? (b) If A salv=90%c? | (a) C<sub>o,A</sub>=20 &gt; C<sub>o,B</sub>=15 → B higher; (b) C<sub>o,A</sub>=10 &lt; 15 → A higher. | <b>Ans:</b> (a) B, (b) A <span class="red">[TRAP: carryover C<sub>o</sub>=h, not c−h]</span></div>
+    <div class="ex-tight"><b>Mock Q23 EOQ Price C×4:</b> C: $100→$400. Effect on Q* if (a) fixed H=$5 vs (b) H=0.10C? | (a) C not in Q* → 1×; (b) H×4 → Q*÷√4 = 0.5×. | <b>Ans:</b> (a) Same, (b) 0.5× <span class="red">[TRAP: check fixed vs % H]</span></div>
+    <div class="ex-tight"><b>Mock Q24 Cut S vs 4× D:</b> (a) Factor to cut S to halve Q*? (b) D×4 effect on Q*, cost, T? | (a) √(S<sub>new</sub>/S)=0.5 → S/4; (b) Q* &amp; cost ×2, T=Q*/D ×0.5. | <b>Ans:</b> (a) 4× cut, (b) ×2, ×2, ×0.5 <span class="red">[TRAP: both Q* &amp; freq double]</span></div>
+    <div class="ex-tight"><b>Mock Q25 Double σ vs Double L:</b> N(100,20), L=4, z=1.65 (DL=400, SS=66, ROP=466). Compare σ×2 vs L×2. | σ×2: SS=132, ROP=532; L×2: DL=800, SS=93.3, ROP=893.3. | <b>Ans:</b> σ×2 raises SS more; L×2 raises ROP more <span class="red">[TRAP: SS∝σ, √L]</span></div>
   </div>
 
   <!-- COL 2: SESSIONS 17–19 WORKED NUMERICALS (INTACT) -->
@@ -485,6 +513,18 @@
     <div class="ex">
       <p><b>Ex 9 [S19] Cafe Tea (p<sub>1</sub>) &amp; Coffee (p<sub>2</sub>) Multiproduct:</b> D<sub>1</sub>=100−p<sub>1</sub>+0.5p<sub>2</sub>, D<sub>2</sub>=120+0.5p<sub>1</sub>−p<sub>2</sub> (b=1, c=0.5). | <b>Indep (Shortcut):</b> p<sub>1</sub>=(100+0.5p<sub>2</sub>)/2 = 50+0.25p<sub>2</sub>; p<sub>2</sub>=60+0.25p<sub>1</sub> ⇒ <b>(69.3, 77.3)</b>, Rev = <b>$10,787.5</b>. | <b>Joint (2× Cross-Term!):</b> p<sub>1</sub>=(100+1p<sub>2</sub>)/2 = 50+0.5p<sub>2</sub>; p<sub>2</sub>=60+0.5p<sub>1</sub> ⇒ Plug-in: p<sub>1</sub>=50+0.5(60+0.5p<sub>1</sub>) ⇒ 0.75p<sub>1</sub>=80 ⇒ <b>p<sub>1</sub>*=$106.7, p<sub>2</sub>*=$113.3</b>, Rev = <b>$12,133.3 (+$1,346 / +12.5%!)</b>.</p>
     </div>
+
+    <h2>Mock Q12–Q15, Q17–Q19 &amp; Q26–Q28: RM Drills</h2>
+    <div class="ex-tight"><b>Mock Q12 Exp Smoothing Init:</b> Jan–Apr A=(110,130,150,170), α=0.2, no F<sub>1</sub>. Find F<sub>Apr</sub>. | F<sub>Feb</sub>=110; F<sub>Mar</sub>=110+.2(20)=114; F<sub>Apr</sub>=114+.2(36)=121.2. | <b>Ans:</b> 121.2 <span class="red">[TRAP: init F<sub>2</sub>=A<sub>1</sub>, never 0]</span></div>
+    <div class="ex-tight"><b>Mock Q13 MAD, MSE &amp; MAPE:</b> (A,F): (406,410),(423,419),(423,428),(440,435); MAPE for (700,660). | E={−4,4,−5,5}→MAD=18/4=4.5, MSE=82/4=20.5; MAPE=40/700=5.71%. | <b>Ans:</b> 4.5, 20.5, 5.71% <span class="red">[TRAP: ÷ Actual A<sub>i</sub>]</span></div>
+    <div class="ex-tight"><b>Mock Q14 Time-Trend OLS:</b> t=1..6, Σy=81, Σty=297, Σt²=91. Forecast Jul (t=7). | t̄=3.5, ȳ=13.5; b=(297−283.5)/(91−73.5)=.77; a=10.8; Y<sub>7</sub>=10.8+.77(7)=16.2. | <b>Ans:</b> 16.2 <span class="red">[TRAP: Jul is t=7, not 6]</span></div>
+    <div class="ex-tight"><b>Mock Q15 TS Diagnostics:</b> P1 drifts −2.7→+2.2; P2 oscillates −1.59..+2.58; P3 climbs +0.1→+3.75. Acceptable? | Only P2 oscillates around 0. | <b>Ans:</b> Only P2 <span class="red">[TRAP: P1 fails despite |TS|&lt;3!]</span></div>
+    <div class="ex-tight"><b>Mock Q17 Airline Integer Cost:</b> Tkt=$125, N(25,15), bump=$125+$250. Find X* &amp; compare X=18 vs 19. | C<sub>u</sub>=125, C<sub>o</sub>=250→CF=1/3 (z=−.43)→X*=18.55. Cost(18)=$164.90 &lt; Cost(19)=$168.10. | <b>Ans:</b> X=18 <span class="red">[TRAP: round down when C<sub>o</sub>&gt;C<sub>u</sub>]</span></div>
+    <div class="ex-tight"><b>Mock Q18 Pre-Paid Hotel:</b> Rate=$80 (pre-paid), N(5,3), bump=$200. Find X*. | C<sub>u</sub>=80, C<sub>o</sub>=200−80=120→CF=.40 (z=−.25)→X*=5−.25(3)=4.25. | <b>Ans:</b> 4 rooms <span class="red">[TRAP: deduct pre-paid rate from penalty]</span></div>
+    <div class="ex-tight"><b>Mock Q19 Concert WTP:</b> Staff &amp; Student demand at 150..25 HKD. Optimal prices? | Both peak at 75 HKD (Staff $2250, Student $3150). | <b>Ans:</b> 75 HKD both; no diff. <span class="red">[TRAP: same peak ⇒ $0 gain]</span></div>
+    <div class="ex-tight"><b>Mock Q26 α &amp; n Shift:</b> Wk1–10=100, Wk11=140. Find F<sub>12</sub> for α=.1 vs .8; 3-wk vs 9-wk SMA. | α=.1→104, α=.8→132; 3-wk→113.3, 9-wk→104.4. | <b>Ans:</b> High α / small n faster <span class="red">[TRAP: whipsawed by noise]</span></div>
+    <div class="ex-tight"><b>Mock Q27 Raise Discount f<sub>2</sub>:</b> Cap=200, f<sub>1</sub>=500, N(60,15), f<sub>2</sub>: 200→300. | CF: .60→.40 (z: +.25→−.25) ⇒ Q*: 64→56, BL: 136→144. | <b>Ans:</b> Q*↓, BL↑ <span class="red">[TRAP: narrower gap → protect less]</span></div>
+    <div class="ex-tight"><b>Mock Q28 Cut Bump Penalty P:</b> Cap=100, P<sub>tkt</sub>=150, N(20,8), P: 600→300. | CF: .25→.50 (z: −.67→0) ⇒ X*: 15→20 (Total 115→120). | <b>Ans:</b> X*↑ 15→20 <span class="red">[TRAP: C<sub>o</sub>↓ raises CF]</span></div>
   </div>
 
   <!-- COL 3: SESSIONS 20–22 WORKED NUMERICALS (INTACT) -->
@@ -612,13 +652,17 @@
 
     <div class="ex-tight"><b>S23 Discrete Retailer:</b> w=75, p=115, c=35, s=25. CF=40/90 → F(1200)=.50 ⇒ <b>q*=1200</b>; E[Π]=115(1134)+25(66)−75(1200)=<b>$42,060</b>.</div>
 
-    <h2>Mock Q6–Q11: Rapid RM &amp; SC Drills</h2>
-    <div class="ex-tight"><b>Mock Q6 Smoothing &amp; TS:</b> (a) F<sub>t</sub>=500+.25(560−500)=<b>515</b> | (b) MAD=20: TS<sub>A</sub>=+80/20=<b>+4.0</b> (<span class="red">&gt;+3 under-forecasting</span>); TS<sub>B</sub>=−10/20=<b>−0.5</b>.</div>
-    <div class="ex-tight"><b>Mock Q7 Standby s=$100:</b> 180 rms, f<sub>1</sub>=400, f<sub>2</sub>=200, s=100, N(70,20). C<sub>u</sub>=200, <span class="red">C<sub>o</sub>=200−100=100</span> → CF=2/3 (z=.43) ⇒ Q*=79 ⇒ <span class="red">BL=180−79=<b>101</b></span>.</div>
-    <div class="ex-tight"><b>Mock Q8 Overbooking:</b> 120 seats, P<sub>tkt</sub>=200, Pen=800, N(15,6). (a) C<sub>u</sub>=200, C<sub>o</sub>=600 → CF=.25 (z=−.67) ⇒ X*=11 ⇒ <b>131 tickets</b> | (b) C<sub>o</sub>=3C<sub>u</sub> gives same CF=.25 (<span class="red">don't subtract!</span>).</div>
-    <div class="ex-tight"><b>Mock Q9 Symmetric Drinks:</b> D<sub>1</sub>=80−p<sub>1</sub>+.5p<sub>2</sub>, D<sub>2</sub>=80+.5p<sub>1</sub>−p<sub>2</sub>. Indep: 80−1.5p=0 ⇒ <b>$53.33</b> | Joint: 80−p=0 ⇒ <b>$80.00</b> (internalizes substitute spillover).</div>
-    <div class="ex-tight"><b>Mock Q10 RS (s&gt;0) &amp; Buyback:</b> c=50, w=100, p=150, s=25. (a) CF<sub>FB</sub>=.80, CF<sub>R</sub>=.40 | (b) RS w=40 (<span class="red">s&gt;0</span>): [150(1−y)−40]/[150(1−y)−25]=.80 ⇒ <b>y=1/3</b> | (c) Buyback: 50/(150−r)=.80 ⇒ <b>r=$87.50</b>.</div>
-    <div class="ex-tight"><b>Mock Q11 Beer/LP/GS:</b> (a) Start=6, L=2, Ord(−2,−1,1)=(0,0,5), D=(4,4,10) ⇒ Wk1=+2, Wk2=−2, Wk3=<b>−7 ($7)</b> | (b) Scarce LP: Reg X lowest margin ($6) gets <b>0</b> | (c) GS: <b>F</b> (non-unique), <b>T</b> (proposer-opt), <b>F</b> (bipartite only).</div>
+    <h2>Mock Q6–Q11, Q20, Q29–Q30 &amp; GS Domino</h2>
+    <div class="ex-tight"><b>Mock Q6 Smoothing &amp; TS:</b> (a) F<sub>t−1</sub>=500, A<sub>t−1</sub>=560, α=.25. (b) MAD=20; ΣE=+80 (A) vs −10 (B). | (a) 515; (b) TS<sub>A</sub>=+4.0, TS<sub>B</sub>=−0.5. | <b>Ans:</b> 515; +4, −0.5 <span class="red">[TRAP: TS&gt;+3 = under-forecasting]</span></div>
+    <div class="ex-tight"><b>Mock Q7 Standby s=$100:</b> 180 rms, f<sub>1</sub>=400, f<sub>2</sub>=200, s=100, N(70,20). Find BL. | C<sub>u</sub>=200, C<sub>o</sub>=100→CF=2/3 (z=.43)→Q*=79→BL=180−79. | <b>Ans:</b> 101 rms <span class="red">[TRAP: C<sub>o</sub>=f<sub>2</sub>−s &amp; BL=Cap−Q*]</span></div>
+    <div class="ex-tight"><b>Mock Q8 Overbooking:</b> 120 seats, P<sub>tkt</sub>=200, Pen=800, N(15,6). Total tkts? Co=3Cu same? | CF=200/800=.25 (z=−.67)→X*=11→131; ratio same. | <b>Ans:</b> 131; Yes <span class="red">[TRAP: don't subtract C<sub>u</sub> for direct ratio]</span></div>
+    <div class="ex-tight"><b>Mock Q9 Symmetric Drinks:</b> D<sub>1</sub>=80−p<sub>1</sub>+.5p<sub>2</sub>, D<sub>2</sub>=80+.5p<sub>1</sub>−p<sub>2</sub>. Indep vs Joint? | Indep: 80−1.5p=0→$53.33; Joint: 80−p=0→$80. | <b>Ans:</b> $53.33 vs $80 <span class="red">[TRAP: joint internalizes spillover]</span></div>
+    <div class="ex-tight"><b>Mock Q10 RS (s&gt;0) &amp; Buyback:</b> c=50, w=100, p=150, s=25. Find CF, RS y (w=40), Buyback r. | CF<sub>FB</sub>=.80, CF<sub>R</sub>=.40; [150(1−y)−40]/[150(1−y)−25]=.8→y=1/3; 50/(150−r)=.8→r=87.5. | <b>Ans:</b> y=1/3, r=$87.50 <span class="red">[TRAP: s&gt;0 ⇒ w≠(1−y)c]</span></div>
+    <div class="ex-tight"><b>Mock Q11 Beer/LP/GS:</b> (a) Init=6, L=2, Ord(−2,−1,1)=(0,0,5), D=(4,4,10). (b) Scarce LP Reg X lowest margin $6. (c) GS T/F. | Wk1=+2, Wk2=−2, Wk3=−7 ($7); Reg X=0; F/T/F. | <b>Ans:</b> −7 ($7); 0; F,T,F <span class="red">[TRAP: bipartite only]</span></div>
+    <div class="ex-tight"><b>Mock Q20 Outsourcing &amp; Bullwhip:</b> (a) Not a driver: Fin, Imp, Org, Cust? (b) Buying extra on promo? | (a) Customer-driven; (b) Forward buying (worsens Bullwhip). | <b>Ans:</b> Cust; Forward buying <span class="red">[TRAP: keep Strategic in-house]</span></div>
+    <div class="ex-tight"><b>Mock Q29 Raise Wholesale w:</b> p=120, c=40, s=20, w: 70→90. Effect on q*<sub>FB</sub>, q*<sub>R</sub>, Π<sub>SC</sub>? | CF<sub>FB</sub>=.80 (same); CF<sub>R</sub>: .50→.30 (q*<sub>R</sub>↓) ⇒ Π<sub>SC</sub>↓. | <b>Ans:</b> Same, ↓, ↓ <span class="red">[TRAP: worse double marginalization]</span></div>
+    <div class="ex-tight"><b>Mock Q30 Coord. RS y↓:</b> Toy D=10−p, c=2, Π<sub>FB</sub>=16; y: .75→.55 w/ w=(1−y)c. | w: .50→.90; p*=6 &amp; Π<sub>SC</sub>=16 same; Π<sub>S</sub>: 12→8.8, Π<sub>R</sub>: 4→7.2. | <b>Ans:</b> w↑, p*/Π same, S↓/R↑ <span class="red">[TRAP: y only splits pie]</span></div>
+    <div class="ex-tight"><b>3×3 GS Domino Swap:</b> M1(W1&gt;W2&gt;W3), M2(W2&gt;W1&gt;W3), M3(W1&gt;W2&gt;W3); W1(M2&gt;M1&gt;M3), W2(M1&gt;M2&gt;M3), W3(M1&gt;M2&gt;M3). <b>Base (Men-Opt):</b> <b>M1–W1, M2–W2, M3–W3</b>. <b>W1 swaps M1&amp;M3 (M2&gt;M3&gt;M1):</b> R1 W1 picks M3 (rej M1) → R2 M1→W2 (divorces M2!) → R3 M2→W1 (divorces M3!) → R5 M3→W3 ⇒ <b>M2–W1, M1–W2, M3–W3</b> (Women-Opt!). <span class="red">[TRAP: W1 lying helps W1 &amp; W2!]</span></div>
 
     <!-- IMAGE SLOT: <img src="test_graph.png" style="width: 100%; max-height: 25mm; object-fit: contain; display: block; margin: 0.5mm auto; border: 0.4pt solid #94a3b8;"> -->
   </div>
